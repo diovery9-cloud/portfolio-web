@@ -743,3 +743,67 @@ img { max-width: 100%; display: block; }
   .stats-row { grid-template-columns: 1fr; }
   .nav-link { padding: 6px 11px; font-size: 0.8rem; }
 }
+
+/* ==========================================
+   MOBILE & TABLET RESPONSIVE POLISH
+   ========================================== */
+@media (max-width: 768px) {
+  .container { width: 92%; }
+  .section { padding: 72px 0; }
+
+  /* Floating Pill Navbar lebih ramping di HP */
+  .navbar-wrap { top: 12px; padding: 0 10px; }
+  .nav-pill { gap: 2px; padding: 5px 8px; max-width: 100%; }
+  .nav-link { padding: 6px 10px; font-size: 0.78rem; }
+  .nav-divider { margin: 0 2px; }
+  .sound-btn { width: 30px; height: 30px; font-size: 0.85rem; }
+
+  /* Hero Section */
+  .hero { padding: 100px 0 48px; min-height: auto; }
+  .hero-grid { gap: 36px; text-align: center; }
+  .hero-desc { margin: 0 auto 24px; font-size: 0.92rem; }
+  .hero-actions { justify-content: center; }
+  .hero-social { justify-content: center; }
+
+  /* Lanyard ID Card proporsional di HP */
+  .lanyard-rig { margin-top: 8px; }
+  .lanyard-strap { height: 65px; }
+  .id-card { width: 255px; padding: 14px; }
+  .id-big-header { font-size: 2rem; }
+  .id-photo-wrap { width: 160px; height: 180px; }
+
+  /* About Me & Spider-Man Reveal */
+  .about-3col { gap: 24px; margin-bottom: 48px; }
+  .about-fullname { margin-bottom: 16px; }
+  .portrait-stage {
+    width: 100%;
+    max-width: 290px;
+    height: 360px;
+    touch-action: none; /* Mencegah layar ikut scroll saat menggosok foto */
+  }
+  .about-col-right { text-align: left; }
+  .about-col-right .btn { width: 100%; }
+
+  /* Panel, Stats, & Spotify */
+  .panel-card, .spotify-card { padding: 20px; }
+  .spotify-info h3 { font-size: 1.45rem; }
+  .stats-row { grid-template-columns: 1fr; gap: 14px; }
+
+  /* Portfolio Tabs (2x2 Grid rapi) & Cards (Anti-Overflow) */
+  .tabs-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .tab-btn { min-width: 0; padding: 10px 8px; font-size: 0.8rem; }
+  .cards-grid { grid-template-columns: 1fr; gap: 18px; }
+  .tech-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+  /* Footer & Modal */
+  .footer { padding: 40px 0 24px; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  .modal-card { padding: 18px; }
+  .modal-img { height: 180px; }
+}
+
+@media (max-width: 400px) {
+  .hero-title { font-size: 2.3rem; }
+  .nav-link { padding: 5px 8px; font-size: 0.74rem; }
+  .hero-actions .btn { width: 100%; }
+}
