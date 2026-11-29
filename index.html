@@ -20,6 +20,15 @@
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
+<!-- Opening Preloader -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-logo">diovery<span>.</span></div>
+      <div class="preloader-bar"><div class="preloader-fill" id="preloaderFill"></div></div>
+      <span class="preloader-text">Loading Portfolio...</span>
+    </div>
+  </div>
+  
   <!-- Ambient Background Glow -->
   <div class="bg-glow bg-glow-1"></div>
   <div class="bg-glow bg-glow-2"></div>
@@ -87,27 +96,30 @@
         </div>
       </div>
 
-     <!-- Visual 3D Spider-Man Interaktif -->
-      <div class="hero-visual" data-aos="zoom-in" data-aos-delay="150">
-        <div class="spiderman-stage">
-          <div class="stage-ring"></div>
-          <model-viewer
-            id="spiderman3D"
-            src="https://nqtccwdsozoioyxavugo.supabase.co/storage/v1/object/public/portfolio-models/spiderman.glb"
-            alt="3D Spider-Man Interactive"
-            auto-rotate
-            rotation-per-second="18deg"
-            camera-controls
-            disable-zoom
-            shadow-intensity="1"
-            exposure="1.1"
-            camera-orbit="0deg 75deg 105%"
-            loading="eager"
-          ></model-viewer>
-          <span class="drag-hint"><i class="fa-solid fa-cube"></i> Geser / Scroll untuk memutar 3D</span>
+    <!-- Hanging Lanyard ID Card -->
+      <div class="hero-visual" data-aos="fade-down" data-aos-delay="150">
+        <div class="lanyard-wrapper">
+          <div class="lanyard-strap"><span>DIO VERY • PORTFOLIO</span></div>
+          <div class="lanyard-clip"></div>
+          <div class="id-card" id="idCard">
+            <div class="id-card-top">
+              <span class="id-badge">DEVELOPER</span>
+              <span class="id-year">2026</span>
+            </div>
+            <h2 class="id-bg-text">CREATOR</h2>
+            <div class="id-photo-box">
+              <img src="assets/img/profile.jpg" alt="Dio Very" />
+            </div>
+            <div class="id-footer">
+              <div class="id-name-plate">DIO VERY HUTABARAT</div>
+              <div class="id-sub">
+                <span>PORTFOLIO</span>
+                <small>Web • Multimedia • Design</small>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
   </section>
 
   <!-- About Section -->
@@ -118,50 +130,76 @@
         <h2 class="section-title">Mengenal Lebih Dekat</h2>
       </div>
 
-      <div class="about-grid">
-        <div class="about-profile glass" data-aos="fade-right">
-          <div class="avatar-frame">
-              <img src="assets/img/profile.jpg" alt="Dio Very" />
-          </div>
-          <h3>Hi, I'm <span class="gradient-text">Dio Very</span></h3>
-          <p>
-            Saya fokus menggabungkan kode, desain antarmuka, dan sistem otomatisasi untuk menciptakan
-            aplikasi web yang cepat, responsif, dan berdampak langsung bagi pengguna.
-          </p>
-          <a href="#portfolio" class="btn btn-outline btn-sm">Jelajahi Karya</a>
+      <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">About Me</span>
+        <h2 class="section-title">Mengenal Lebih Dekat</h2>
+      </div>
+
+      <!-- 3-Kolom + Efek Spider-Man Cursor Reveal -->
+      <div class="about-hero-3col">
+        <!-- Kiri: Nama & CTA -->
+        <div class="about-left" data-aos="fade-right">
+          <h3 class="about-hi">Hi, I'm</h3>
+          <h2 class="about-name">Dio Very<br />Hutabarat</h2>
+          <a href="#contact" class="btn btn-primary btn-sm">
+            <i class="fa-regular fa-envelope"></i> Hubungi Saya
+          </a>
         </div>
 
-        <div class="about-details" data-aos="fade-left">
-          <!-- Stats Counter -->
-          <div class="stats-grid">
-            <div class="stat-card glass">
-              <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
-              <h4 id="statProjects">0</h4>
-              <p>Projects</p>
-            </div>
-            <div class="stat-card glass">
-              <div class="stat-icon"><i class="fa-solid fa-certificate"></i></div>
-              <h4 id="statCertificates">0</h4>
-              <p>Certificates</p>
-            </div>
-            <div class="stat-card glass">
-              <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
-              <h4 id="statAchievements">0</h4>
-              <p>Awards</p>
-            </div>
+        <!-- Tengah: Foto + Efek Reveal Spider-Man -->
+        <div class="about-center" data-aos="zoom-in">
+          <div class="spider-reveal-box" id="spiderRevealBox">
+            <img src="assets/img/profile.jpg" alt="Dio Very" class="base-photo" />
+            <img src="assets/img/spiderman.png" alt="Spider-Man Reveal" class="reveal-photo" id="revealPhoto" />
           </div>
+          <span class="drag-hint"><i class="fa-solid fa-wand-magic-sparkles"></i> Arahkan kursor ke foto</span>
+        </div>
 
-          <!-- Education & Experience -->
-          <div class="timeline-grid">
-            <div class="glass timeline-box">
-              <h4><i class="fa-solid fa-graduation-cap"></i> Education</h4>
-              <div id="educationList" class="timeline-list"></div>
-            </div>
-            <div class="glass timeline-box">
-              <h4><i class="fa-solid fa-briefcase"></i> Experience</h4>
-              <div id="experienceList" class="timeline-list"></div>
-            </div>
-          </div>
+        <!-- Kanan: Bio & Tombol Projek -->
+        <div class="about-right" data-aos="fade-left">
+          <p>
+            Saya adalah <strong>Web Developer, Multimedia Specialist & Graphic Designer</strong> yang menggabungkan kode, desain visual, dan otomatisasi untuk menciptakan karya digital yang responsif dan berdampak.
+          </p>
+          <p>
+            Mulai dari sistem informasi terpadu, aplikasi web progresif (PWA), hingga produksi multimedia—setiap proyek dirancang agar tidak hanya berfungsi optimal, tapi juga nyaman dijelajahi.
+          </p>
+          <a href="#portfolio" class="btn btn-outline btn-sm">
+            <i class="fa-solid fa-code"></i> Lihat Projek <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Stats Counter -->
+      <div class="stats-grid" data-aos="fade-up">
+        <div class="stat-card glass">
+          <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <h4 id="statProjects">0</h4>
+          <p>Projects</p>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon"><i class="fa-solid fa-certificate"></i></div>
+          <h4 id="statCertificates">0</h4>
+          <p>Certificates</p>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+          <h4 id="statAchievements">0</h4>
+          <p>Awards</p>
+        </div>
+      </div>
+
+      <!-- Education & Experience -->
+      <div class="timeline-grid" data-aos="fade-up" style="margin-bottom: 28px;">
+        <div class="glass timeline-box">
+          <h4><i class="fa-solid fa-graduation-cap"></i> Education</h4>
+          <div id="educationList" class="timeline-list"></div>
+        </div>
+        <div class="glass timeline-box">
+          <h4><i class="fa-solid fa-briefcase"></i> Experience</h4>
+          <div id="experienceList" class="timeline-list"></div>
         </div>
       </div>
 
