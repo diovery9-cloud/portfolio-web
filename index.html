@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dio Very | Portfolio</title>
+
+  <!-- Typography: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons & Animation -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Ambient Background Glow -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Floating Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">diovery<span>.</span></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#portfolio" class="nav-link">Portfolio</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Hubungi Saya</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero section">
+    <div class="container hero-grid">
+      <div class="hero-content" data-aos="fade-up">
+        <div class="badge-pill">
+          <span class="dot"></span>
+          <span>Available for Collaboration</span>
+        </div>
+
+        <h1 class="hero-title">
+          Welcome to <br />
+          <span class="gradient-text">My Portfolio</span>
+        </h1>
+
+        <div class="typing-wrapper">
+          <span class="typing-label"><i class="fa-solid fa-code"></i></span>
+          <span id="typingText" class="typing-text"></span>
+          <span class="cursor">|</span>
+        </div>
+
+        <p class="hero-desc">
+          Membangun pengalaman web modern, sistem informasi yang efisien, dan karya digital interaktif.
+          Setiap proyek punya cerita dan solusi nyata di baliknya.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#portfolio" class="btn btn-primary">
+            Lihat Projek <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            Hubungi Saya
+          </a>
+        </div>
+
+        <div class="social-row">
+          <span class="social-label">Find me:</span>
+          <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://linkedin.com/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://instagram.com/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://wa.me/6280000000000" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- Visual Interactive Card -->
+      <div class="hero-visual" data-aos="fade-left" data-aos-delay="150">
+        <div class="code-card glass">
+          <div class="code-header">
+            <span class="dot-red"></span>
+            <span class="dot-yellow"></span>
+            <span class="dot-green"></span>
+            <span class="code-filename">developer.js</span>
+          </div>
+          <pre class="code-body"><code><span class="c-purple">const</span> <span class="c-blue">developer</span> = {
+  <span class="c-cyan">name</span>: <span class="c-green">'Dio Very'</span>,
+  <span class="c-cyan">role</span>: <span class="c-green">'Web Dev & Multimedia'</span>,
+  <span class="c-cyan">stack</span>: [<span class="c-green">'HTML/JS'</span>, <span class="c-green">'Supabase'</span>, <span class="c-green">'PWA'</span>],
+  <span class="c-cyan">passion</span>: <span class="c-green">'Clean UI & Automation'</span>,
+  <span class="c-cyan">readyToBuild</span>: <span class="c-orange">true</span>
+};</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">About Me</span>
+        <h2 class="section-title">Mengenal Lebih Dekat</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-profile glass" data-aos="fade-right">
+          <div class="avatar-frame">
+            <!-- Ganti src dengan foto aslimu di assets/img/profile.jpg -->
+            <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=DioVery" alt="Foto Profil" />
+          </div>
+          <h3>Hi, I'm <span class="gradient-text">Dio Very</span></h3>
+          <p>
+            Saya fokus menggabungkan kode, desain antarmuka, dan sistem otomatisasi untuk menciptakan
+            aplikasi web yang cepat, responsif, dan berdampak langsung bagi pengguna.
+          </p>
+          <a href="#portfolio" class="btn btn-outline btn-sm">Jelajahi Karya</a>
+        </div>
+
+        <div class="about-details" data-aos="fade-left">
+          <!-- Stats Counter -->
+          <div class="stats-grid">
+            <div class="stat-card glass">
+              <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+              <h4 id="statProjects">0</h4>
+              <p>Projects</p>
+            </div>
+            <div class="stat-card glass">
+              <div class="stat-icon"><i class="fa-solid fa-certificate"></i></div>
+              <h4 id="statCertificates">0</h4>
+              <p>Certificates</p>
+            </div>
+            <div class="stat-card glass">
+              <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+              <h4 id="statAchievements">0</h4>
+              <p>Awards</p>
+            </div>
+          </div>
+
+          <!-- Education & Experience -->
+          <div class="timeline-grid">
+            <div class="glass timeline-box">
+              <h4><i class="fa-solid fa-graduation-cap"></i> Education</h4>
+              <div id="educationList" class="timeline-list"></div>
+            </div>
+            <div class="glass timeline-box">
+              <h4><i class="fa-solid fa-briefcase"></i> Experience</h4>
+              <div id="experienceList" class="timeline-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spotify Music Widget -->
+      <div class="music-banner glass" data-aos="fade-up">
+        <div class="music-text">
+          <span class="section-tag"><i class="fa-brands fa-spotify"></i> Daily Rotation</span>
+          <h3>A little music. <span class="gradient-text">A lot of ideas.</span></h3>
+          <p>Playlist yang menemani proses mengubah ide menjadi baris kode yang nyata.</p>
+        </div>
+        <div class="music-embed">
+          <!-- Ganti link playlist Spotify di bawah dengan playlist favoritmu -->
+          <iframe
+            style="border-radius:12px"
+            src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0"
+            width="100%"
+            height="152"
+            frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Showcase</span>
+        <h2 class="section-title">Portfolio & Eksplorasi</h2>
+      </div>
+
+      <!-- 4 Tabs Navigation -->
+      <div class="tabs-nav glass" data-aos="fade-up">
+        <button class="tab-btn active" data-tab="projects">
+          <i class="fa-solid fa-code"></i> Projects
+        </button>
+        <button class="tab-btn" data-tab="certificates">
+          <i class="fa-solid fa-award"></i> Certificates
+        </button>
+        <button class="tab-btn" data-tab="achievements">
+          <i class="fa-solid fa-trophy"></i> Achievements
+        </button>
+        <button class="tab-btn" data-tab="techstack">
+          <i class="fa-solid fa-microchip"></i> Tech Stack
+        </button>
+      </div>
+
+      <!-- Tab Panels -->
+      <div class="tab-content active" id="tab-projects">
+        <div class="cards-grid" id="projectsGrid"></div>
+      </div>
+
+      <div class="tab-content" id="tab-certificates">
+        <div class="cards-grid" id="certificatesGrid"></div>
+      </div>
+
+      <div class="tab-content" id="tab-achievements">
+        <div class="cards-grid" id="achievementsGrid"></div>
+      </div>
+
+      <div class="tab-content" id="tab-techstack">
+        <div class="tech-grid" id="techGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Realtime Guestbook Section -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Hubungi Saya & Buku Tamu</h2>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact Form -->
+        <div class="glass contact-card" data-aos="fade-right">
+          <h3>Kirim Pesan</h3>
+          <p class="muted">Ada ide proyek atau kolaborasi? Langsung kirim pesan di sini.</p>
+
+          <form id="contactForm" class="form-stack">
+            <div class="form-group">
+              <label for="contactName">Nama</label>
+              <input type="text" id="contactName" placeholder="Nama lengkap kamu" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" placeholder="email@contoh.com" required />
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Pesan</label>
+              <textarea id="contactMessage" rows="4" placeholder="Tulis pesanmu di sini..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">
+              <i class="fa-solid fa-paper-plane"></i> Kirim Pesan
+            </button>
+          </form>
+
+          <div class="connect-box">
+            <span>Terhubung di Sosial Media</span>
+            <div class="connect-links">
+              <a href="https://github.com/" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+              <a href="https://instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a>
+              <a href="https://linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Realtime Comments / Guestbook -->
+        <div class="glass comment-card" data-aos="fade-left">
+          <div class="comment-header">
+            <h3><i class="fa-regular fa-comments"></i> Komentar (<span id="commentCount">0</span>)</h3>
+            <span class="status-badge" id="realtimeStatus">Local Preview</span>
+          </div>
+
+          <form id="commentForm" class="form-stack">
+            <div class="form-group">
+              <label for="commentName">Nama</label>
+              <input type="text" id="commentName" placeholder="Nama kamu" required />
+            </div>
+            <div class="form-group">
+              <label for="commentText">Komentar</label>
+              <textarea id="commentText" rows="3" placeholder="Tinggalkan jejak atau masukan..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="commentAvatar">Foto Profil (Opsional, Maks 5 MB)</label>
+              <div class="file-upload">
+                <input type="file" id="commentAvatar" accept="image/*" />
+                <span id="fileNamePreview">Pilih Foto Profil</span>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary full-width" id="commentSubmitBtn">
+              <i class="fa-solid fa-comment-dots"></i> Kirim Komentar
+            </button>
+          </form>
+
+          <div class="comments-list" id="commentsList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#home" class="brand">diovery<span>.</span></a>
+        <p class="muted">Membangun pengalaman web modern dengan presisi kode dan desain bersih.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Beranda</a>
+        <a href="#about">Tentang Saya</a>
+        <a href="#portfolio">Portofolio</a>
+        <a href="#contact">Kontak</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 diovery. All rights reserved.</p>
+      <a href="#home" class="back-top">Kembali ke Atas <i class="fa-solid fa-arrow-up"></i></a>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal-box glass">
+      <button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+      <img id="modalImg" src="" alt="Project Preview" class="modal-img" />
+      <h3 id="modalTitle"></h3>
+      <div id="modalTags" class="tag-list"></div>
+      <p id="modalDesc" class="muted"></p>
+      <div class="modal-actions">
+        <a id="modalDemo" href="#" target="_blank" class="btn btn-primary btn-sm">Live Demo</a>
+        <a id="modalRepo" href="#" target="_blank" class="btn btn-outline btn-sm">GitHub Repo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- External Scripts -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- App Scripts -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
