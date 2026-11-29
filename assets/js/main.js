@@ -31,74 +31,97 @@ window.addEventListener("load", () => {
 });
 
 // ==========================================
-// 3. COSMIC STARFIELD & SHOOTING STARS
+// 3. INTERACTIVE TECH NETWORK BACKGROUND
 // ==========================================
-(function initStarfield() {
+(function initTechNetwork() {
   const canvas = document.getElementById("starfield");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
-  let w, h, stars = [], meteors = [];
+
+  let w, h, particles = [];
+  const mouse = { x: null, y: null, radius: 150 };
+
+  window.addEventListener("mousemove", (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+  window.addEventListener("mouseleave", () => {
+    mouse.x = null;
+    mouse.y = null;
+  });
 
   function resize() {
     w = canvas.width = window.innerWidth;
     h = canvas.height = window.innerHeight;
-    stars = Array.from({ length: 110 }, () => ({
+    // Jumlah partikel otomatis menyesuaikan layar (ringan di HP)
+    const count = w < 768 ? 38 : 75;
+    particles = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: Math.random() * 1.4 + 0.3,
-      a: Math.random(),
-      da: (Math.random() - 0.5) * 0.015
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: Math.random() * 1.8 + 0.8
     }));
   }
   resize();
   window.addEventListener("resize", resize);
 
-  function spawnMeteor() {
-    meteors.push({
-      x: Math.random() * w * 0.8 + w * 0.1,
-      y: Math.random() * h * 0.35,
-      len: Math.random() * 110 + 70,
-      speed: Math.random() * 6 + 7,
-      alpha: 1
-    });
-  }
-  setInterval(spawnMeteor, 2600);
-
   function draw() {
     ctx.clearRect(0, 0, w, h);
 
-    for (const s of stars) {
-      s.a += s.da;
-      if (s.a < 0.15 || s.a > 1) s.da *= -1;
-      ctx.fillStyle = `rgba(226, 232, 240, ${s.a})`;
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+
+      // Pantulkan halus di tepi layar
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+
+      // Gambar titik node
       ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(96, 165, 250, 0.55)";
       ctx.fill();
-    }
 
-    for (let i = meteors.length - 1; i >= 0; i--) {
-      const m = meteors[i];
-      const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.len, m.y - m.len * 0.65);
-      grad.addColorStop(0, `rgba(147, 197, 253, ${m.alpha})`);
-      grad.addColorStop(1, "rgba(147, 197, 253, 0)");
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(m.x, m.y);
-      ctx.lineTo(m.x - m.len, m.y - m.len * 0.65);
-      ctx.stroke();
+      // Hubungkan antar titik yang berdekatan
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dx = p.x - p2.x;
+        const dy = p.y - p2.y;
+        const dist = Math.hypot(dx, dy);
 
-      m.x += m.speed;
-      m.y += m.speed * 0.65;
-      m.alpha -= 0.018;
-      if (m.alpha <= 0) meteors.splice(i, 1);
+        if (dist < 130) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - dist / 130) * 0.22})`;
+          ctx.lineWidth = 1;
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+      }
+
+      // Hubungkan titik dengan kursor mouse
+      if (mouse.x !== null && mouse.y !== null) {
+        const dx = p.x - mouse.x;
+        const dy = p.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < mouse.radius) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(147, 197, 253, ${(1 - dist / mouse.radius) * 0.45})`;
+          ctx.lineWidth = 1.2;
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+      }
     }
 
     requestAnimationFrame(draw);
   }
   draw();
 })();
-
 // ==========================================
 // 4. AOS, SCROLL PROGRESS & ACTIVE NAVBAR
 // ==========================================
