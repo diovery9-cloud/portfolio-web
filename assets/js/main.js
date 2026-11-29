@@ -1,8 +1,8 @@
 // ==========================================
 // KONFIGURASI SUPABASE (Akan kita isi di Tahap 2)
 // ==========================================
-const SUPABASE_URL = "";      // Isi nanti dari dashboard Supabase
-const SUPABASE_ANON_KEY = ""; // Isi nanti dari dashboard Supabase
+const SUPABASE_URL = "https://nqtccwdsozoioyxavugo.supabase.co";      // Isi nanti dari dashboard Supabase
+const SUPABASE_ANON_KEY = "sb_publishable_foNnefAVdVu09AXldLSzgA_SXmOIT1D"; // Isi nanti dari dashboard Supabase
 
 const supabaseClient =
   SUPABASE_URL && SUPABASE_ANON_KEY
