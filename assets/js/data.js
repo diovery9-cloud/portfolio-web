@@ -33,7 +33,7 @@ const PORTFOLIO_DATA = {
 
   projects: [
     {
-      title: "Sistem Informasi Manajemen Terpadu",
+      title: "E-Store GKPI",
       desc: "Portal web terpusat yang menggabungkan database personel, e-arsip, direktori, dan presensi dalam satu antarmuka responsif.",
       image: "assets/img/project-1.png",
       tags: ["HTML/JS", "Supabase", "Google Sheets"],
@@ -41,7 +41,7 @@ const PORTFOLIO_DATA = {
       repoUrl: "https://github.com/"
     },
     {
-      title: "Perpustakaan Digital & E-Bulletin PWA",
+      title: "Web Aplikasi Database GKPI",
       desc: "Aplikasi web progresif untuk membaca publikasi digital dengan proteksi viewer PDF.js dan alur pembayaran otomatis.",
       image: "assets/img/project-2.png",
       tags: ["PWA", "PDF.js", "Supabase", "Vercel"],
