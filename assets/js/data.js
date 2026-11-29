@@ -35,7 +35,7 @@ const PORTFOLIO_DATA = {
     {
       title: "Sistem Informasi Manajemen Terpadu",
       desc: "Portal web terpusat yang menggabungkan database personel, e-arsip, direktori, dan presensi dalam satu antarmuka responsif.",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+      image: "assets/img/project-1.png",
       tags: ["HTML/JS", "Supabase", "Google Sheets"],
       demoUrl: "#",
       repoUrl: "https://github.com/"
@@ -43,7 +43,7 @@ const PORTFOLIO_DATA = {
     {
       title: "Perpustakaan Digital & E-Bulletin PWA",
       desc: "Aplikasi web progresif untuk membaca publikasi digital dengan proteksi viewer PDF.js dan alur pembayaran otomatis.",
-      image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80",
+      image: "assets/img/project-2.png",
       tags: ["PWA", "PDF.js", "Supabase", "Vercel"],
       demoUrl: "#",
       repoUrl: "https://github.com/"
@@ -51,7 +51,7 @@ const PORTFOLIO_DATA = {
     {
       title: "Sistem E-Receipt & Notifikasi WhatsApp",
       desc: "Otomatisasi pembuatan kwitansi PDF, rekap laporan multi-sheet, dan pengiriman konfirmasi otomatis ke WhatsApp.",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+      image: "assets/img/project-3.png",
       tags: ["Apps Script", "PDF Automation", "API"],
       demoUrl: "#",
       repoUrl: "https://github.com/"
