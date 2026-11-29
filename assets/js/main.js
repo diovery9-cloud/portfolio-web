@@ -284,3 +284,44 @@ if (supabaseClient) {
 }
 
 loadComments();
+
+// ==========================================
+// EFEK SCROLL, CURSOR GLOW, 3D TILT & SPIDER-MAN
+// ==========================================
+
+// 1. Scroll Progress Bar + Rotasi 3D Spider-Man mengikuti Scroll
+const scrollProgress = document.getElementById("scrollProgress");
+const spiderman3D = document.getElementById("spiderman3D");
+
+window.addEventListener("scroll", () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+  if (scrollProgress) scrollProgress.style.width = `${progress}%`;
+
+  // Putar sudut kamera 3D sesuai posisi scroll
+  if (spiderman3D) {
+    const angle = (scrollTop * 0.35) % 360;
+    spiderman3D.cameraOrbit = `${angle}deg 75deg 105%`;
+  }
+});
+
+// 2. Cursor Spotlight Glow (Desktop)
+const cursorGlow = document.getElementById("cursorGlow");
+if (cursorGlow && window.innerWidth > 900) {
+  window.addEventListener("mousemove", (e) => {
+    cursorGlow.style.left = `${e.clientX}px`;
+    cursorGlow.style.top = `${e.clientY}px`;
+  });
+}
+
+// 3. Efek 3D Tilt pada Kartu Proyek & Stats
+if (typeof VanillaTilt !== "undefined") {
+  VanillaTilt.init(document.querySelectorAll(".project-card, .stat-card"), {
+    max: 10,
+    speed: 400,
+    glare: true,
+    "max-glare": 0.18
+  });
+}
