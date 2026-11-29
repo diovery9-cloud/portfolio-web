@@ -240,36 +240,28 @@ commentForm.addEventListener("submit", async (e) => {
   const message = document.getElementById("commentText").value.trim();
   const file = avatarInput.files[0];
 
-  if (supabaseClient) {
-    let avatar_url = null;
-    if (file) {
-      const filePath = `avatars/${Date.now()}-${file.name.replace(/\s+/g, "_")}`;
-      const { error: uploadErr } = await supabaseClient.storage
-        .from("portfolio-avatars")
-        .upload(filePath, file);
-      if (!uploadErr) {
-        const { data } = supabaseClient.storage.from("portfolio-avatars").getPublicUrl(filePath);
-        avatar_url = data.publicUrl;
-      }
+ if (supabaseClient) {
+  let avatar_url = null;
+  if (file) {
+    const filePath = `avatars/${Date.now()}-${file.name.replace(/\s+/g, "_")}`;
+    const { error: uploadErr } = await supabaseClient.storage
+      .from("portfolio-avatars")
+      .upload(filePath, file);
+
+    if (uploadErr) {
+      return Swal.fire("Gagal Upload Foto", uploadErr.message, "error");
     }
-    await supabaseClient.from("comments").insert([{ name, message, avatar_url }]);
-  } else {
-    const localData = JSON.parse(localStorage.getItem("portfolio_comments") || "[]");
-    localData.unshift({ name, message, avatar_url: null, created_at: new Date().toISOString() });
-    localStorage.setItem("portfolio_comments", JSON.stringify(localData));
-    renderComments(localData);
+    const { data } = supabaseClient.storage.from("portfolio-avatars").getPublicUrl(filePath);
+    avatar_url = data.publicUrl;
   }
 
-  commentForm.reset();
-  fileNamePreview.textContent = "Pilih Foto Profil";
-});
+  const { error: insertErr } = await supabaseClient
+    .from("comments")
+    .insert([{ name, message, avatar_url }]);
 
-// Subscribe Realtime jika Supabase aktif
-if (supabaseClient) {
-  supabaseClient
-    .channel("public:comments")
-    .on("postgres_changes", { event: "INSERT", schema: "public", table: "comments" }, loadComments)
-    .subscribe();
+  if (insertErr) {
+    return Swal.fire("Gagal Simpan Komentar", insertErr.message, "error");
+  }
+
+  await loadComments();
 }
-
-loadComments();
