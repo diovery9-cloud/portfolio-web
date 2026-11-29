@@ -85,22 +85,24 @@
         </div>
       </div>
 
-      <!-- Visual Interactive Card -->
-      <div class="hero-visual" data-aos="fade-left" data-aos-delay="150">
-        <div class="code-card glass">
-          <div class="code-header">
-            <span class="dot-red"></span>
-            <span class="dot-yellow"></span>
-            <span class="dot-green"></span>
-            <span class="code-filename">developer.js</span>
-          </div>
-          <pre class="code-body"><code><span class="c-purple">const</span> <span class="c-blue">developer</span> = {
-  <span class="c-cyan">name</span>: <span class="c-green">'Dio Very'</span>,
-  <span class="c-cyan">role</span>: <span class="c-green">'Web Dev, Multimedia & Design'</span>,
-  <span class="c-cyan">stack</span>: [<span class="c-green">'HTML/JS'</span>, <span class="c-green">'Supabase'</span>, <span class="c-green">'PWA'</span>],
-  <span class="c-cyan">passion</span>: <span class="c-green">'Clean UI & Automation'</span>,
-  <span class="c-cyan">readyToBuild</span>: <span class="c-orange">true</span>
-};</code></pre>
+     <!-- Visual 3D Spider-Man Interaktif -->
+      <div class="hero-visual" data-aos="zoom-in" data-aos-delay="150">
+        <div class="spiderman-stage">
+          <div class="stage-ring"></div>
+          <model-viewer
+            id="spiderman3D"
+            src="https://nqtccwdsozoioyxavugo.supabase.co/storage/v1/object/public/portfolio-models/spiderman.glb"
+            alt="3D Spider-Man Interactive"
+            auto-rotate
+            rotation-per-second="18deg"
+            camera-controls
+            disable-zoom
+            shadow-intensity="1"
+            exposure="1.1"
+            camera-orbit="0deg 75deg 105%"
+            loading="eager"
+          ></model-viewer>
+          <span class="drag-hint"><i class="fa-solid fa-cube"></i> Geser / Scroll untuk memutar 3D</span>
         </div>
       </div>
     </div>
