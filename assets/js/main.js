@@ -1,11 +1,11 @@
 // ==========================================
-// KONFIGURASI SUPABASE (Akan kita isi di Tahap 2)
+// KONFIGURASI SUPABASE
 // ==========================================
-const SUPABASE_URL = "https://nqtccwdsozoioyxavugo.supabase.co";      // Isi nanti dari dashboard Supabase
-const SUPABASE_ANON_KEY = "sb_publishable_foNnefAVdVu09AXldLSzgA_SXmOIT1D"; // Isi nanti dari dashboard Supabase
+const SUPABASE_URL = "https://nqtccwdsozoioyxavugo.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_foNnefAVdVu09AXldLSzgA_SXmOIT1D";
 
 const supabaseClient =
-  SUPABASE_URL && SUPABASE_ANON_KEY
+  SUPABASE_URL && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("PASTE_")
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
     : null;
 
@@ -152,7 +152,7 @@ document.getElementById("contactForm").addEventListener("submit", async (e) => {
       .from("messages")
       .insert([{ name, email, message }]);
     if (error) {
-      return Swal.fire("Gagal", "Pesan gagal terkirim. Coba lagi nanti.", "error");
+      return Swal.fire("Gagal", error.message, "error");
     }
   }
 
@@ -167,7 +167,7 @@ document.getElementById("contactForm").addEventListener("submit", async (e) => {
 });
 
 // ==========================================
-// KOMENTAR (Otomatis Supabase Realtime / Local Preview)
+// KOMENTAR (Supabase Realtime / Local Preview)
 // ==========================================
 const commentForm = document.getElementById("commentForm");
 const commentsList = document.getElementById("commentsList");
@@ -223,11 +223,11 @@ function renderComments(list) {
 async function loadComments() {
   if (supabaseClient) {
     realtimeStatus.textContent = "Realtime Active";
-    const { data } = await supabaseClient
+    const { data, error } = await supabaseClient
       .from("comments")
       .select("*")
       .order("created_at", { ascending: false });
-    renderComments(data || []);
+    if (!error) renderComments(data || []);
   } else {
     const localData = JSON.parse(localStorage.getItem("portfolio_comments") || "[]");
     renderComments(localData);
@@ -240,28 +240,47 @@ commentForm.addEventListener("submit", async (e) => {
   const message = document.getElementById("commentText").value.trim();
   const file = avatarInput.files[0];
 
- if (supabaseClient) {
-  let avatar_url = null;
-  if (file) {
-    const filePath = `avatars/${Date.now()}-${file.name.replace(/\s+/g, "_")}`;
-    const { error: uploadErr } = await supabaseClient.storage
-      .from("portfolio-avatars")
-      .upload(filePath, file);
+  if (supabaseClient) {
+    let avatar_url = null;
+    if (file) {
+      const filePath = `avatars/${Date.now()}-${file.name.replace(/\s+/g, "_")}`;
+      const { error: uploadErr } = await supabaseClient.storage
+        .from("portfolio-avatars")
+        .upload(filePath, file);
 
-    if (uploadErr) {
-      return Swal.fire("Gagal Upload Foto", uploadErr.message, "error");
+      if (uploadErr) {
+        return Swal.fire("Gagal Upload Foto", uploadErr.message, "error");
+      }
+      const { data } = supabaseClient.storage.from("portfolio-avatars").getPublicUrl(filePath);
+      avatar_url = data.publicUrl;
     }
-    const { data } = supabaseClient.storage.from("portfolio-avatars").getPublicUrl(filePath);
-    avatar_url = data.publicUrl;
+
+    const { error: insertErr } = await supabaseClient
+      .from("comments")
+      .insert([{ name, message, avatar_url }]);
+
+    if (insertErr) {
+      return Swal.fire("Gagal Simpan Komentar", insertErr.message, "error");
+    }
+
+    await loadComments();
+  } else {
+    const localData = JSON.parse(localStorage.getItem("portfolio_comments") || "[]");
+    localData.unshift({ name, message, avatar_url: null, created_at: new Date().toISOString() });
+    localStorage.setItem("portfolio_comments", JSON.stringify(localData));
+    renderComments(localData);
   }
 
-  const { error: insertErr } = await supabaseClient
-    .from("comments")
-    .insert([{ name, message, avatar_url }]);
+  commentForm.reset();
+  fileNamePreview.textContent = "Pilih Foto Profil";
+});
 
-  if (insertErr) {
-    return Swal.fire("Gagal Simpan Komentar", insertErr.message, "error");
-  }
-
-  await loadComments();
+// Subscribe Realtime jika Supabase aktif
+if (supabaseClient) {
+  supabaseClient
+    .channel("public:comments")
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "comments" }, loadComments)
+    .subscribe();
 }
+
+loadComments();
