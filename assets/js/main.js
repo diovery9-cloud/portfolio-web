@@ -325,3 +325,55 @@ if (typeof VanillaTilt !== "undefined") {
     "max-glare": 0.18
   });
 }
+
+// ==========================================
+// PRELOADER, ID CARD 3D & SPIDER-MAN CURSOR REVEAL
+// ==========================================
+
+// 1. Opening Preloader
+window.addEventListener("load", () => {
+  const preloader = document.getElementById("preloader");
+  const fill = document.getElementById("preloaderFill");
+  if (!preloader || !fill) return;
+
+  let pct = 0;
+  const timer = setInterval(() => {
+    pct += 20;
+    fill.style.width = `${pct}%`;
+    if (pct >= 100) {
+      clearInterval(timer);
+      setTimeout(() => preloader.classList.add("hidden"), 250);
+    }
+  }, 90);
+});
+
+// 2. Efek 3D Interaktif pada Lanyard ID Card
+const idCard = document.getElementById("idCard");
+if (idCard) {
+  idCard.addEventListener("mousemove", (e) => {
+    const rect = idCard.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    idCard.style.transform = `perspective(700px) rotateY(${x * 26}deg) rotateX(${-y * 26}deg)`;
+  });
+  idCard.addEventListener("mouseleave", () => {
+    idCard.style.transform = "perspective(700px) rotateY(0deg) rotateX(0deg)";
+  });
+}
+
+// 3. Spider-Man Cursor Reveal di Foto About Me
+const spiderBox = document.getElementById("spiderRevealBox");
+const revealPhoto = document.getElementById("revealPhoto");
+if (spiderBox && revealPhoto) {
+  spiderBox.addEventListener("mousemove", (e) => {
+    const rect = spiderBox.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    revealPhoto.style.setProperty("--x", `${x}px`);
+    revealPhoto.style.setProperty("--y", `${y}px`);
+    revealPhoto.style.setProperty("--r", "85px");
+  });
+  spiderBox.addEventListener("mouseleave", () => {
+    revealPhoto.style.setProperty("--r", "0px");
+  });
+}
