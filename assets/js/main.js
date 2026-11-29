@@ -169,13 +169,29 @@ if (idCard) {
 const spiderBox = document.getElementById("spiderRevealBox");
 const revealPhoto = document.getElementById("revealPhoto");
 if (spiderBox && revealPhoto) {
-  spiderBox.addEventListener("mousemove", (e) => {
+  const updateReveal = (clientX, clientY) => {
     const rect = spiderBox.getBoundingClientRect();
-    revealPhoto.style.setProperty("--x", `${e.clientX - rect.left}px`);
-    revealPhoto.style.setProperty("--y", `${e.clientY - rect.top}px`);
+    revealPhoto.style.setProperty("--x", `${clientX - rect.left}px`);
+    revealPhoto.style.setProperty("--y", `${clientY - rect.top}px`);
     revealPhoto.style.setProperty("--r", "105px");
-  });
-  spiderBox.addEventListener("mouseleave", () => {
+  };
+
+  // Mouse (Desktop)
+  spiderBox.addEventListener("mousemove", (e) => updateReveal(e.clientX, e.clientY));
+  spiderBox.addEventListener("mouseleave", () => revealPhoto.style.setProperty("--r", "0px"));
+
+  // Touch (Mobile)
+  spiderBox.addEventListener("touchstart", (e) => {
+    const t = e.touches[0];
+    updateReveal(t.clientX, t.clientY);
+  }, { passive: true });
+
+  spiderBox.addEventListener("touchmove", (e) => {
+    const t = e.touches[0];
+    updateReveal(t.clientX, t.clientY);
+  }, { passive: true });
+
+  spiderBox.addEventListener("touchend", () => {
     revealPhoto.style.setProperty("--r", "0px");
   });
 }
