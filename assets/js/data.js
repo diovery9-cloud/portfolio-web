@@ -2,33 +2,32 @@ const PORTFOLIO_DATA = {
   typingRoles: [
     "Web Developer",
     "Multimedia Specialist",
-    "System Automation Builder",
-    "UI/UX Enthusiast"
+    "Graphic Designer"
   ],
 
   education: [
     {
-      school: "Nama Universitas / Kampus",
-      major: "Jurusan / Program Studi",
-      period: "2018 – 2022"
+      school: "STIKOM Tunas Bangsa",
+      major: "S1 – Sistem Informasi",
+      period: "Lulus 2020"
     },
     {
-      school: "Nama Sekolah Menengah",
-      major: "Jurusan",
-      period: "2015 – 2018"
+      school: "SMA N 6 Pematangsiantar",
+      major: "Sekolah Menengah Atas",
+      period: "Lulus 2016"
     }
   ],
 
   experience: [
     {
-      place: "Digital Media & Information Systems",
-      role: "Web Developer & System Admin",
-      period: "2024 – Sekarang"
+      place: "GKPI Synod Office",
+      role: "Staff Biro Informasi dan Komunikasi",
+      period: "2026 – Sekarang"
     },
     {
-      place: "Creative & Multimedia Production",
-      role: "Head of Multimedia",
-      period: "2022 – 2024"
+      place: "APIIS – PIC Indonesia",
+      role: "Head of Multimedia — Lead the multimedia team for the APIIS MMin Indonesia Program, mentoring video editors & graphic artists while ensuring brand consistency, UX, and content quality.",
+      period: "2022 – 2025"
     }
   ],
 
@@ -90,7 +89,7 @@ const PORTFOLIO_DATA = {
     { name: "Supabase", icon: "fa-solid fa-database" },
     { name: "GitHub", icon: "fa-brands fa-github" },
     { name: "Vercel", icon: "fa-solid fa-bolt" },
-    { name: "PWA", icon: "fa-solid fa-mobile-screen" },
-    { name: "Apps Script", icon: "fa-solid fa-gears" }
+    { name: "Graphic Design", icon: "fa-solid fa-pen-nib" },
+    { name: "Multimedia", icon: "fa-solid fa-film" }
   ]
 };
