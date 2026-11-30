@@ -249,9 +249,82 @@ function renderCards(id, items, withBtn = false) {
     .join("");
 }
 
-renderCards("projectsGrid", PORTFOLIO_DATA.projects, true);
+// Certificates & Achievements tetap dari data.js
 renderCards("certificatesGrid", PORTFOLIO_DATA.certificates, false);
 renderCards("achievementsGrid", PORTFOLIO_DATA.achievements, false);
+
+// Projects dinamis dari Supabase (fallback ke data.js jika tabel kosong)
+let ALL_PROJECTS = PORTFOLIO_DATA.projects;
+
+async function loadProjects() {
+  if (supabaseClient) {
+    const { data, error } = await supabaseClient
+      .from("projects")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (!error && data && data.length > 0) {
+      ALL_PROJECTS = data.map((p) => ({
+        title: p.title,
+        category: p.category || "Web Dev",
+        desc: p.description,
+        image: p.image_url,
+        tags: Array.isArray(p.tags) ? p.tags : [],
+        demoUrl: p.demo_url || "#",
+        repoUrl: p.repo_url || "#"
+      }));
+    }
+  }
+
+  document.getElementById("statProjects").textContent = ALL_PROJECTS.length;
+  renderFilteredProjects("All");
+}
+
+function renderFilteredProjects(category) {
+  const filtered =
+    category === "All"
+      ? ALL_PROJECTS
+      : ALL_PROJECTS.filter((p) => p.category === category);
+
+  if (!filtered.length) {
+    document.getElementById("projectsGrid").innerHTML =
+      `<p style="grid-column:1/-1;text-align:center;color:#94a3b8;">Belum ada proyek di kategori ini.</p>`;
+    return;
+  }
+
+  document.getElementById("projectsGrid").innerHTML = filtered
+    .map((item) => {
+      const realIndex = ALL_PROJECTS.indexOf(item);
+      return `
+      <article class="project-card">
+        <img src="${item.image}" alt="${item.title}" class="project-thumb" loading="lazy" />
+        <div class="project-body">
+          <h3>${item.title}</h3>
+          <div class="tag-row">
+            <span class="tag">${item.category || "Project"}</span>
+            ${item.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+          </div>
+          <p>${item.desc}</p>
+          <button class="btn btn-dark btn-sm" onclick="openProjectModal(${realIndex})">
+            Details <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </button>
+        </div>
+      </article>`;
+    })
+    .join("");
+}
+
+document.querySelectorAll(".filter-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderFilteredProjects(btn.dataset.filter);
+  });
+});
+
+loadProjects();
+
+
 
 document.getElementById("techGrid").innerHTML = PORTFOLIO_DATA.techStack
   .map((t) => `<div class="tech-item"><i class="${t.icon}"></i><span>${t.name}</span></div>`)
