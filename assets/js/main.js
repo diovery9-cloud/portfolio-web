@@ -342,7 +342,8 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
 // Modal Detail Proyek
 const modal = document.getElementById("projectModal");
 window.openProjectModal = (i) => {
-  const p = PORTFOLIO_DATA.projects[i];
+  const p = ALL_PROJECTS[i];
+  if (!p) return;
   document.getElementById("modalImg").src = p.image;
   document.getElementById("modalTitle").textContent = p.title;
   document.getElementById("modalDesc").textContent = p.desc;
