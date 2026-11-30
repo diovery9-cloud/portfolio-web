@@ -10,25 +10,58 @@ const supabaseClient =
     : null;
 
 // ==========================================
-// 2. OPENING PRELOADER
+// 2. FUTURISTIC PRELOADER CONTROLLER (~2.8s)
 // ==========================================
-window.addEventListener("load", () => {
+(function initFuturisticLoader() {
   const preloader = document.getElementById("preloader");
-  const bar = document.getElementById("preloaderBar");
-  const pctEl = document.getElementById("preloaderPercent");
-  if (!preloader || !bar) return;
+  const barFill = document.getElementById("loaderBarFill");
+  const percentEl = document.getElementById("loaderPercent");
+  const statusEl = document.getElementById("loaderStatus");
+  if (!preloader) return;
 
-  let pct = 0;
-  const iv = setInterval(() => {
-    pct += 10;
-    bar.style.width = `${pct}%`;
-    if (pctEl) pctEl.textContent = `${pct}%`;
-    if (pct >= 100) {
-      clearInterval(iv);
-      setTimeout(() => preloader.classList.add("hidden"), 250);
+  document.body.style.overflow = "hidden";
+
+  const duration = 2800; // Durasi dalam ms (ubah ke 3500 jika ingin lebih santai)
+  const startTime = performance.now();
+
+  const statusSteps = [
+    { at: 0, text: "INITIALIZING INTERFACE..." },
+    { at: 32, text: "LOADING CREATIVE ASSETS..." },
+    { at: 66, text: "SYNCING PORTFOLIO DATA..." },
+    { at: 92, text: "SYSTEM READY" }
+  ];
+
+  function tick(now) {
+    const elapsed = now - startTime;
+    const rawProgress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - rawProgress, 2.2);
+    const pct = Math.round(eased * 100);
+
+    if (barFill) barFill.style.width = `${pct}%`;
+    if (percentEl) percentEl.textContent = `${String(pct).padStart(2, "0")}%`;
+
+    if (statusEl) {
+      for (let i = statusSteps.length - 1; i >= 0; i--) {
+        if (pct >= statusSteps[i].at) {
+          statusEl.textContent = statusSteps[i].text;
+          break;
+        }
+      }
     }
-  }, 55);
-});
+
+    if (rawProgress < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      setTimeout(() => {
+        preloader.classList.add("is-done");
+        document.body.style.overflow = "";
+        if (window.AOS) AOS.refresh();
+      }, 350);
+    }
+  }
+
+  requestAnimationFrame(tick);
+})();
 
 // ==========================================
 // 3. ANIMATED DIAGONAL EMERALD GRID BACKGROUND
