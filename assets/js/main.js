@@ -263,8 +263,8 @@ async function loadProjects() {
       .select("*")
       .order("created_at", { ascending: false });
 
-    if (!error && data && data.length > 0) {
-      ALL_PROJECTS = data.map((p) => ({
+  if (!error && data && data.length > 0) {
+      const supabaseProjects = data.map((p) => ({
         title: p.title,
         category: p.category || "Web Dev",
         desc: p.description,
@@ -273,8 +273,15 @@ async function loadProjects() {
         demoUrl: p.demo_url || "#",
         repoUrl: p.repo_url || "#"
       }));
+
+      // Gabungkan proyek dari Supabase + proyek lama dari data.js
+      const defaultProjects = PORTFOLIO_DATA.projects.map((p) => ({
+        ...p,
+        category: p.category || "Web Dev"
+      }));
+
+      ALL_PROJECTS = [...supabaseProjects, ...defaultProjects];
     }
-  }
 
   document.getElementById("statProjects").textContent = ALL_PROJECTS.length;
   renderFilteredProjects("All");
