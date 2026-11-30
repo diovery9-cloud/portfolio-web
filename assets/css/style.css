@@ -1172,3 +1172,40 @@ img { max-width: 100%; display: block; }
   .id-front-roles { font-size: 0.54rem; }
   .id-front-logo { height: 24px; max-width: 62px; }
 }
+
+/* Custom Nama (Dio Besar Biru Bold, Very Kecil) & Logo Lebih Besar */
+.id-front-name {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  margin-bottom: 6px;
+}
+
+.id-front-name .name-first {
+  font-size: 1.95rem;
+  font-weight: 900;
+  color: #2563eb; /* Biru Bold */
+  letter-spacing: -0.8px;
+}
+
+.id-front-name .name-last {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111827;
+  margin-top: 2px;
+  letter-spacing: 0.2px;
+}
+
+.id-front-logo {
+  height: 44px;
+  width: auto;
+  max-width: 95px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .id-front-name .name-first { font-size: 1.65rem; }
+  .id-front-name .name-last { font-size: 0.85rem; }
+  .id-front-logo { height: 36px; max-width: 82px; }
+}
