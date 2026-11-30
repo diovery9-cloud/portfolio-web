@@ -565,3 +565,102 @@ skillsGrid.innerHTML = PORTFOLIO_DATA.techStack
 
   observer.observe(skillsGrid);
 })();
+
+// ==========================================
+// LOAD DINAMIS CERTIFICATES, ACHIEVEMENTS & TECH STACK
+// ==========================================
+async function loadDynamicPortfolioExtras() {
+  if (!supabaseClient) return;
+
+  // 1. Certificates (Supabase + data.js)
+  const { data: certData, error: certErr } = await supabaseClient
+    .from("certificates")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (!certErr && certData && certData.length > 0) {
+    const mappedCerts = certData.map((c) => ({
+      title: c.title,
+      desc: c.description,
+      image: c.image_url,
+      tags: Array.isArray(c.tags) ? c.tags : []
+    }));
+    const allCerts = [...mappedCerts, ...PORTFOLIO_DATA.certificates];
+    document.getElementById("statCertificates").textContent = allCerts.length;
+    renderCards("certificatesGrid", allCerts, false);
+  }
+
+  // 2. Achievements (Supabase + data.js)
+  const { data: achData, error: achErr } = await supabaseClient
+    .from("achievements")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (!achErr && achData && achData.length > 0) {
+    const mappedAch = achData.map((a) => ({
+      title: a.title,
+      desc: a.description,
+      image: a.image_url,
+      tags: Array.isArray(a.tags) ? a.tags : []
+    }));
+    const allAch = [...mappedAch, ...PORTFOLIO_DATA.achievements];
+    document.getElementById("statAchievements").textContent = allAch.length;
+    renderCards("achievementsGrid", allAch, false);
+  }
+
+  // 3. Tech Stack & My Skills (Supabase + data.js)
+  const { data: techData, error: techErr } = await supabaseClient
+    .from("tech_stack")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (!techErr && techData && techData.length > 0) {
+    const mappedTech = techData.map((t) => ({
+      name: t.name,
+      badge: t.badge || "",
+      icon: t.icon || "fa-solid fa-code",
+      color: t.color || "#60a5fa",
+      bg: t.bg || "rgba(59, 130, 246, 0.14)",
+      level: t.level || 85
+    }));
+    const allTech = [...mappedTech, ...PORTFOLIO_DATA.techStack];
+
+    // Update Tab Tech Stack
+    const techGrid = document.getElementById("techGrid");
+    if (techGrid) {
+      techGrid.innerHTML = allTech
+        .map((t) => `
+          <div class="tech-item">
+            <div class="tech-icon-wrap" style="background: ${t.bg}; color: ${t.color}; border-color: ${t.badge ? t.color : 'transparent'};">
+              ${t.badge ? `<span class="skill-badge-txt">${t.badge}</span>` : `<i class="${t.icon}"></i>`}
+            </div>
+            <span>${t.name}</span>
+          </div>`)
+        .join("");
+    }
+
+    // Update Section My Skills (Progress Bars)
+    const skillsGrid = document.getElementById("skillsMasterGrid");
+    if (skillsGrid) {
+      skillsGrid.innerHTML = allTech
+        .map((s) => `
+          <div class="skill-item">
+            <div class="skill-icon-box" style="background: ${s.bg}; color: ${s.color}; border-color: ${s.badge ? s.color : 'rgba(255,255,255,0.1)'};">
+              ${s.badge ? `<span class="skill-badge-txt">${s.badge}</span>` : `<i class="${s.icon}"></i>`}
+            </div>
+            <div class="skill-content">
+              <div class="skill-header">
+                <span class="skill-name">${s.name}</span>
+                <span class="skill-percent" data-target="${s.level}">${s.level}%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill" data-level="${s.level}" style="width:${s.level}%;"></div>
+              </div>
+            </div>
+          </div>`)
+        .join("");
+    }
+  }
+}
+
+loadDynamicPortfolioExtras();
