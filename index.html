@@ -22,16 +22,34 @@
   <div class="cosmic-glow cosmic-glow-1"></div>
   <div class="cosmic-glow cosmic-glow-2"></div>
 
-  <!-- Opening Preloader -->
-  <div id="preloader" class="preloader">
-    <div class="preloader-box">
-      <div class="preloader-brand">diovery<span>.</span></div>
-      <div class="preloader-track">
-        <div class="preloader-bar" id="preloaderBar"></div>
+<!-- FUTURISTIC PRELOADER -->
+  <div id="preloader" class="futuristic-loader">
+    <div class="loader-grid-bg"></div>
+    <div class="loader-scanline"></div>
+
+    <div class="loader-core">
+      <!-- Cincin Orbital + Logo -->
+      <div class="loader-orbit">
+        <span class="orbit-ring ring-outer"></span>
+        <span class="orbit-ring ring-inner"></span>
+        <div class="loader-emblem">
+          <img src="assets/img/logo2.png" alt="Dio Very Logo" onerror="this.style.display='none'" />
+        </div>
       </div>
-      <div class="preloader-meta">
-        <span>Initializing Portfolio</span>
-        <span id="preloaderPercent">0%</span>
+
+      <!-- Identitas & Status Booting -->
+      <div class="loader-brand">DIO VERY <span>// PORTFOLIO</span></div>
+      <div class="loader-status" id="loaderStatus">INITIALIZING INTERFACE...</div>
+
+      <!-- Progress Bar & Persentase -->
+      <div class="loader-progress-wrap">
+        <div class="loader-bar-track">
+          <div class="loader-bar-fill" id="loaderBarFill"></div>
+        </div>
+        <div class="loader-meta">
+          <span class="loader-tag">SYS.V2.6</span>
+          <span class="loader-percent" id="loaderPercent">00%</span>
+        </div>
       </div>
     </div>
   </div>
