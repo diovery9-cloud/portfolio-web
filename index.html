@@ -87,38 +87,51 @@
         </div>
       </div>
 
-      <!-- Hanging Lanyard ID Card -->
+     <!-- Minimalist Dual-Layer Lanyard ID Card -->
       <div class="hero-right">
         <div class="lanyard-rig" id="lanyardRig">
-          <div class="lanyard-strap">
-            <span class="strap-icon"><i class="fa-solid fa-code"></i></span>
-            <span class="strap-text">Dio Very</span>
-          </div>
-          <div class="lanyard-hardware">
-            <div class="clip-top"></div>
-            <div class="clip-ring"></div>
+          <!-- Tali Hitam + Rivet Metal -->
+          <div class="lanyard-strap-min">
+            <span class="strap-rivet"></span>
           </div>
 
-          <div class="id-card" id="idCard">
-            <div class="id-top-row">
-              <span class="id-pill-tag">WEB DEV</span>
-              <span class="id-org-tag">STIKOM • SI</span>
-            </div>
+          <!-- Pengait Metal -->
+          <div class="lanyard-clasp">
+            <span class="clasp-loop"></span>
+            <span class="clasp-hook"></span>
+          </div>
 
-            <div class="id-big-header">DEVELOPER</div>
-
-            <div class="id-middle">
-              <div class="id-photo-wrap">
-                <img src="assets/img/profile.jpg" alt="Dio Very Hutabarat" />
+          <!-- Tumpukan 2 Kartu (id="idCard" menjaga efek 3D tilt tetap aktif) -->
+          <div class="id-stack" id="idCard">
+            <!-- Kartu Hitam Miring di Belakang -->
+            <div class="id-card-back">
+              <div class="back-brand">
+                <span class="back-brand-text">Divskie</span>
               </div>
-              <div class="id-vertical-text">SISTEM INFORMASI</div>
             </div>
 
-            <div class="id-name-strip">DIO VERY HUTABARAT</div>
+            <!-- Kartu Putih Utama di Depan -->
+            <div class="id-card-front">
+              <div class="card-slot-hole"></div>
 
-            <div class="id-bottom-area">
-              <div class="id-portfolio-word">PORTFOLIO</div>
-              <div class="id-motto">Build clean,<br />ship fast.</div>
+              <!-- Bagian Foto -->
+              <div class="id-front-photo">
+                <img src="assets/img/profile-about.png" alt="Dio Very" onerror="this.src='assets/img/profile.jpg'" />
+              </div>
+
+              <!-- Bagian Teks & Logo -->
+              <div class="id-front-body">
+                <h3 class="id-front-name">Dio<br />Very</h3>
+
+                <div class="id-front-footer">
+                  <p class="id-front-roles">
+                    Web Developer, Design Graphic,<br />
+                    Multimedia Specialist,<br />
+                    Social Media Specialist
+                  </p>
+                  <img src="assets/img/logo2.png" alt="Logo Dio Very" class="id-front-logo" />
+                </div>
+              </div>
             </div>
           </div>
         </div>
