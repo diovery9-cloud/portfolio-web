@@ -217,13 +217,64 @@ window.addEventListener("scroll", () => {
   });
 });
 
-// Sound Icon Toggle
+// ==========================================
+// BACKGROUND MUSIC & SMART AUTOPLAY
+// ==========================================
 const soundBtn = document.getElementById("soundBtn");
 const soundIcon = document.getElementById("soundIcon");
-if (soundBtn && soundIcon) {
-  soundBtn.addEventListener("click", () => {
-    soundIcon.classList.toggle("fa-volume-high");
-    soundIcon.classList.toggle("fa-volume-xmark");
+const bgMusic = document.getElementById("bgMusic");
+
+if (soundBtn && soundIcon && bgMusic) {
+  bgMusic.volume = 0.3; // Volume 30% (ubah 0.1 - 1.0 sesuai selera)
+  let userMuted = false;
+
+  const setIconState = (isPlaying) => {
+    soundIcon.classList.toggle("fa-volume-high", isPlaying);
+    soundIcon.classList.toggle("fa-volume-xmark", !isPlaying);
+    soundBtn.classList.toggle("playing", isPlaying);
+  };
+
+  const tryPlayMusic = () => {
+    if (userMuted) return;
+    bgMusic
+      .play()
+      .then(() => {
+        setIconState(true);
+        // Hapus listener interaksi pertama setelah berhasil menyala
+        window.removeEventListener("click", unlockAudio);
+        window.removeEventListener("touchstart", unlockAudio);
+        window.removeEventListener("keydown", unlockAudio);
+      })
+      .catch(() => {
+        setIconState(false);
+      });
+  };
+
+  const unlockAudio = (e) => {
+    // Jangan dobel trigger jika klik pertama tepat di tombol volume
+    if (soundBtn.contains(e.target)) return;
+    tryPlayMusic();
+  };
+
+  // 1. Coba putar saat halaman selesai dimuat
+  window.addEventListener("load", tryPlayMusic);
+
+  // 2. Jika diblokir browser, otomatis menyala pada klik/sentuhan pertama
+  window.addEventListener("click", unlockAudio, { passive: true });
+  window.addEventListener("touchstart", unlockAudio, { passive: true });
+  window.addEventListener("keydown", unlockAudio, { passive: true });
+
+  // 3. Kontrol manual Play / Pause lewat tombol volume di Navbar
+  soundBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (bgMusic.paused) {
+      userMuted = false;
+      bgMusic.play().then(() => setIconState(true));
+    } else {
+      userMuted = true;
+      bgMusic.pause();
+      setIconState(false);
+    }
   });
 }
 
