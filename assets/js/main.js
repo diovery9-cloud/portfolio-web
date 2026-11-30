@@ -327,7 +327,13 @@ loadProjects();
 
 
 document.getElementById("techGrid").innerHTML = PORTFOLIO_DATA.techStack
-  .map((t) => `<div class="tech-item"><i class="${t.icon}"></i><span>${t.name}</span></div>`)
+  .map((t) => `
+    <div class="tech-item">
+      <div class="tech-icon-wrap" style="background: ${t.bg || 'transparent'}; color: ${t.color || '#60a5fa'}; border-color: ${t.badge ? t.color : 'transparent'};">
+        ${t.badge ? `<span class="skill-badge-txt">${t.badge}</span>` : `<i class="${t.icon}"></i>`}
+      </div>
+      <span>${t.name}</span>
+    </div>`)
   .join("");
 
 document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -458,3 +464,71 @@ if (supabaseClient) {
     .subscribe();
 }
 loadComments();
+
+
+// ==========================================
+// RENDER & ANIMASI MY SKILLS (SCROLL TRIGGER)
+// ==========================================
+(function initSkillsSection() {
+  const skillsGrid = document.getElementById("skillsMasterGrid");
+  if (!skillsGrid || !PORTFOLIO_DATA.techStack) return;
+
+skillsGrid.innerHTML = PORTFOLIO_DATA.techStack
+    .map(
+      (s) => `
+      <div class="skill-item">
+        <div class="skill-icon-box" style="background: ${s.bg || 'rgba(255,255,255,0.05)'}; color: ${s.color || '#60a5fa'}; border-color: ${s.badge ? s.color : 'rgba(255,255,255,0.1)'};">
+          ${s.badge ? `<span class="skill-badge-txt">${s.badge}</span>` : `<i class="${s.icon}"></i>`}
+        </div>
+        <div class="skill-content">
+          <div class="skill-header">
+            <span class="skill-name">${s.name}</span>
+            <span class="skill-percent" data-target="${s.level || 80}">0%</span>
+          </div>
+          <div class="skill-track">
+            <div class="skill-fill" data-level="${s.level || 80}"></div>
+          </div>
+        </div>
+      </div>`
+    )
+    .join("");
+
+  let animated = false;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !animated) {
+          animated = true;
+
+          // Animasikan lebar progress bar
+          skillsGrid.querySelectorAll(".skill-fill").forEach((bar) => {
+            bar.style.width = `${bar.dataset.level}%`;
+          });
+
+          // Animasikan angka persentase dari 0% ke target
+          skillsGrid.querySelectorAll(".skill-percent").forEach((el) => {
+            const target = parseInt(el.dataset.target, 10);
+            let current = 0;
+            const step = Math.max(1, Math.ceil(target / 40));
+
+            const counter = setInterval(() => {
+              current += step;
+              if (current >= target) {
+                el.textContent = `${target}%`;
+                clearInterval(counter);
+              } else {
+                el.textContent = `${current}%`;
+              }
+            }, 25);
+          });
+
+          observer.disconnect();
+        }
+      });
+    },
+    { threshold: 0.2 }
+  );
+
+  observer.observe(skillsGrid);
+})();
