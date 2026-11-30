@@ -1812,3 +1812,69 @@ body {
   color: #e2e8f0;
   font-weight: 700;
 }
+
+
+/* ==========================================
+   PERFORMANCE OPTIMIZATION (SMOOTH 60FPS)
+   ========================================== */
+
+/* 1. Pendaran Emerald dipindah ke CSS statis (jauh lebih ringan dari Canvas) */
+body {
+  background:
+    radial-gradient(circle at 92% 38%, rgba(20, 118, 112, 0.34), transparent 52%),
+    radial-gradient(circle at 8% 88%, rgba(16, 112, 106, 0.38), transparent 50%),
+    #060b0d;
+  background-attachment: fixed;
+}
+
+/* 2. Progress bar Preloader pakai GPU transform (anti-lag) */
+.loader-bar-fill {
+  width: 100% !important;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* 3. Ringankan blur kaca agar scroll mulus di semua perangkat */
+.panel-card, .project-card, .stat-box, .spotify-card, .tech-item {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* 4. Border Beam: kilau putih tetap terlihat saat diam, berputar mulus saat di-hover */
+:is(.project-card, .panel-card, .stat-box, .spotify-card, .tech-item)::before {
+  animation: none !important;
+  background: conic-gradient(
+    from 315deg,
+    transparent 0deg,
+    transparent 270deg,
+    rgba(255, 255, 255, 0.18) 315deg,
+    rgba(255, 255, 255, 0.72) 345deg,
+    transparent 360deg
+  );
+}
+
+:is(.project-card, .panel-card, .stat-box, .spotify-card, .tech-item):hover::before {
+  animation: borderBeamSpin 2.8s linear infinite !important;
+}
+
+/* 5. Ringankan filter stiker logo (dari 9 shadow jadi 4 shadow ringan + GPU layer) */
+.corner-logo {
+  transform: translateZ(0);
+}
+.corner-logo img {
+  filter:
+    drop-shadow(2.5px 0 0 #ffffff)
+    drop-shadow(-2.5px 0 0 #ffffff)
+    drop-shadow(0 2.5px 0 #ffffff)
+    drop-shadow(0 -2.5px 0 #ffffff)
+    drop-shadow(0 8px 12px rgba(0, 0, 0, 0.6));
+}
+.corner-logo:hover img {
+  filter:
+    drop-shadow(3px 0 0 #ffffff)
+    drop-shadow(-3px 0 0 #ffffff)
+    drop-shadow(0 3px 0 #ffffff)
+    drop-shadow(0 -3px 0 #ffffff)
+    drop-shadow(0 14px 20px rgba(0, 0, 0, 0.72));
+}
