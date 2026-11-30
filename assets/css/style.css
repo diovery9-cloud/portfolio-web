@@ -1209,3 +1209,127 @@ img { max-width: 100%; display: block; }
   .id-front-name .name-last { font-size: 0.85rem; }
   .id-front-logo { height: 36px; max-width: 82px; }
 }
+
+/* ==========================================
+   REALISTIC HANGING LANYARD & PVC GLARE
+   ========================================== */
+.hero {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+/* Titik poros ayunan dipindah jauh ke atas layar agar ayunan alami */
+.lanyard-rig {
+  margin-top: 0;
+  transform-origin: 50% -420px;
+  animation: realisticSwing 6.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+@keyframes realisticSwing {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+/* Tali kain nilon bertekstur + sambungan ke atas layar */
+.lanyard-strap-min {
+  position: relative;
+  width: 34px;
+  height: 150px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 2px,
+      transparent 2px,
+      transparent 5px
+    ),
+    linear-gradient(90deg, #0d0f14 0%, #262932 45%, #191c22 75%, #0a0c10 100%);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  border-right: 1px solid rgba(0, 0, 0, 0.7);
+  box-shadow:
+    inset 3px 0 0 rgba(255, 255, 255, 0.04),
+    inset -3px 0 0 rgba(0, 0, 0, 0.35),
+    0 14px 28px rgba(0, 0, 0, 0.65);
+}
+
+/* Perpanjangan tali ke atas agar tidak pernah terlihat ujung potongannya */
+.lanyard-strap-min::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: -1px;
+  right: -1px;
+  height: 600px;
+  background: inherit;
+  border-left: inherit;
+  border-right: inherit;
+  box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.04), inset -3px 0 0 rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+/* Jahitan halus di tepi tali */
+.lanyard-strap-min::after {
+  content: "";
+  position: absolute;
+  inset: -600px 4px 12px 4px;
+  border-left: 1px dashed rgba(255, 255, 255, 0.14);
+  border-right: 1px dashed rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+/* Bayangan realistis & kedalaman 3D antar kartu */
+.id-stack {
+  perspective: 1000px;
+  transition: none; /* Diambil alih oleh animasi smooth JS */
+  will-change: transform;
+}
+
+.id-card-back {
+  transform: rotate(-16deg) translate(-28px, 12px) translateZ(-18px);
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.75),
+    0 8px 20px rgba(0, 0, 0, 0.5);
+  transition: transform 0.25s ease-out;
+}
+
+.id-card-front {
+  transform: translateZ(14px);
+  box-shadow:
+    -12px 24px 45px rgba(0, 0, 0, 0.65),
+    0 4px 14px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+/* Efek kilau/pantulan cahaya PVC yang mengikuti kursor */
+.id-card-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle 210px at var(--gx, 50%) var(--gy, 20%),
+    rgba(255, 255, 255, var(--gop, 0.18)),
+    rgba(255, 255, 255, 0) 70%
+  );
+  pointer-events: none;
+  z-index: 6;
+  mix-blend-mode: soft-light;
+}
+
+/* Di layar HP (kartu berada di bawah teks), tali memudar halus ke atas */
+@media (max-width: 960px) {
+  .lanyard-rig {
+    transform-origin: top center;
+  }
+  .lanyard-strap-min {
+    height: 85px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 55%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 55%);
+  }
+  .lanyard-strap-min::before {
+    display: none;
+  }
+  .lanyard-strap-min::after {
+    inset: 0 4px 12px 4px;
+  }
+}
