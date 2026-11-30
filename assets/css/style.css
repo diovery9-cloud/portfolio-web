@@ -1341,3 +1341,73 @@ body {
 .bg-glow {
   display: none;
 }
+
+/* ==========================================
+   ANIMATED WHITE OUTLINE (MOVING BORDER BEAM)
+   ========================================== */
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes borderBeamSpin {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.project-card {
+  position: relative;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px; /* Ketebalan garis putih */
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0deg,
+    transparent 255deg,
+    rgba(255, 255, 255, 0.25) 305deg,
+    rgba(255, 255, 255, 0.95) 342deg,
+    rgba(255, 255, 255, 0.45) 355deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+  animation: borderBeamSpin 5s linear infinite;
+}
+
+/* Gerakan tiap kartu dibuat tidak serentak agar lebih natural */
+.project-card:nth-child(2n)::before {
+  animation-delay: -1.7s;
+}
+.project-card:nth-child(3n)::before {
+  animation-delay: -3.4s;
+}
+
+/* Saat kursor diarahkan ke kartu, garis putih jadi lebih terang & cepat */
+.project-card:hover::before {
+  animation-duration: 2.6s;
+  background: conic-gradient(
+    from var(--border-angle),
+    rgba(255, 255, 255, 0.14) 0deg,
+    rgba(255, 255, 255, 0.14) 225deg,
+    rgba(255, 255, 255, 0.5) 295deg,
+    #ffffff 340deg,
+    rgba(255, 255, 255, 0.55) 355deg,
+    rgba(255, 255, 255, 0.14) 360deg
+  );
+}
