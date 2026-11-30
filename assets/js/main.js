@@ -10,7 +10,7 @@ const supabaseClient =
     : null;
 
 // ==========================================
-// 2. FUTURISTIC PRELOADER CONTROLLER (~2.8s)
+// 2. FUTURISTIC PRELOADER CONTROLLER (FAST & SMOOTH)
 // ==========================================
 (function initFuturisticLoader() {
   const preloader = document.getElementById("preloader");
@@ -19,44 +19,49 @@ const supabaseClient =
   const statusEl = document.getElementById("loaderStatus");
   if (!preloader) return;
 
+  window.__PRELOADER_ACTIVE = true;
   document.body.style.overflow = "hidden";
 
-  const duration = 2800; // Durasi dalam ms (ubah ke 3500 jika ingin lebih santai)
+  const duration = 1900; // Cepat, mulus, tetap sempat dinikmati
   const startTime = performance.now();
-
   const statusSteps = [
     { at: 0, text: "INITIALIZING INTERFACE..." },
-    { at: 32, text: "LOADING CREATIVE ASSETS..." },
-    { at: 66, text: "SYNCING PORTFOLIO DATA..." },
-    { at: 92, text: "SYSTEM READY" }
+    { at: 35, text: "LOADING CREATIVE ASSETS..." },
+    { at: 70, text: "SYNCING PORTFOLIO DATA..." },
+    { at: 95, text: "SYSTEM READY" }
   ];
 
+  let lastPct = -1;
+
   function tick(now) {
-    const elapsed = now - startTime;
-    const rawProgress = Math.min(elapsed / duration, 1);
-    const eased = 1 - Math.pow(1 - rawProgress, 2.2);
+    const raw = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - raw, 2.2);
     const pct = Math.round(eased * 100);
 
-    if (barFill) barFill.style.width = `${pct}%`;
-    if (percentEl) percentEl.textContent = `${String(pct).padStart(2, "0")}%`;
+    if (barFill) barFill.style.transform = `scaleX(${eased.toFixed(4)})`;
 
-    if (statusEl) {
-      for (let i = statusSteps.length - 1; i >= 0; i--) {
-        if (pct >= statusSteps[i].at) {
-          statusEl.textContent = statusSteps[i].text;
-          break;
+    if (pct !== lastPct) {
+      lastPct = pct;
+      if (percentEl) percentEl.textContent = `${String(pct).padStart(2, "0")}%`;
+      if (statusEl) {
+        for (let i = statusSteps.length - 1; i >= 0; i--) {
+          if (pct >= statusSteps[i].at) {
+            statusEl.textContent = statusSteps[i].text;
+            break;
+          }
         }
       }
     }
 
-    if (rawProgress < 1) {
+    if (raw < 1) {
       requestAnimationFrame(tick);
     } else {
       setTimeout(() => {
         preloader.classList.add("is-done");
         document.body.style.overflow = "";
+        window.__PRELOADER_ACTIVE = false;
         if (window.AOS) AOS.refresh();
-      }, 350);
+      }, 250);
     }
   }
 
