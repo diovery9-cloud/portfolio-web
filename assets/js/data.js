@@ -82,14 +82,52 @@ const PORTFOLIO_DATA = {
     }
   ],
 
-  techStack: [
-    { name: "HTML5", icon: "fa-brands fa-html5" },
-    { name: "CSS3", icon: "fa-brands fa-css3-alt" },
-    { name: "JavaScript", icon: "fa-brands fa-js" },
-    { name: "Supabase", icon: "fa-solid fa-database" },
-    { name: "GitHub", icon: "fa-brands fa-github" },
-    { name: "Vercel", icon: "fa-solid fa-bolt" },
-    { name: "Graphic Design", icon: "fa-solid fa-pen-nib" },
-    { name: "Multimedia", icon: "fa-solid fa-film" }
+techStack: [
+    {
+      name: "Adobe Photoshop",
+      badge: "Ps",
+      icon: "fa-solid fa-wand-magic-sparkles",
+      color: "#31a8ff",
+      bg: "#001e36",
+      level: 90
+    },
+    {
+      name: "Adobe Illustrator",
+      badge: "Ai",
+      icon: "fa-solid fa-pen-nib",
+      color: "#ff9a00",
+      bg: "#330000",
+      level: 80
+    },
+    {
+      name: "Website Design",
+      icon: "fa-solid fa-laptop-code",
+      color: "#38bdf8",
+      bg: "rgba(56, 189, 248, 0.14)",
+      level: 80
+    },
+    {
+      name: "Canva",
+      badge: "C",
+      icon: "fa-solid fa-palette",
+      color: "#ffffff",
+      bg: "linear-gradient(135deg, #00c4cc, #7d2ae8)",
+      level: 90
+    },
+    {
+      name: "Adobe Premiere Pro",
+      badge: "Pr",
+      icon: "fa-solid fa-video",
+      color: "#9999ff",
+      bg: "#00005b",
+      level: 80
+    },
+    {
+      name: "Multimedia & Lainnya",
+      icon: "fa-solid fa-clapperboard",
+      color: "#c084fc",
+      bg: "rgba(192, 132, 252, 0.14)",
+      level: 80
+    }
   ]
 };
