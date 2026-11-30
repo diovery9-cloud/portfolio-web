@@ -1614,3 +1614,10 @@ body {
   box-shadow: 0 8px 24px rgba(37, 211, 102, 0.22);
   transform: translateY(-2px);
 }
+
+/* Indikator Tombol Volume Saat Musik Aktif */
+.sound-btn.playing {
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.18);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.45);
+}
