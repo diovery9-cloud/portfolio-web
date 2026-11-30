@@ -31,15 +31,21 @@ window.addEventListener("load", () => {
 });
 
 // ==========================================
-// 3. INTERACTIVE TECH NETWORK BACKGROUND
+// 3. ANIMATED DIAGONAL EMERALD GRID BACKGROUND
 // ==========================================
-(function initTechNetwork() {
+(function initDiagonalGrid() {
   const canvas = document.getElementById("starfield");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
 
-  let w, h, particles = [];
-  const mouse = { x: null, y: null, radius: 150 };
+  let w, h, diag;
+  let offset = 0;
+  let time = 0;
+  const gridSize = 58;
+  const angle = (-16 * Math.PI) / 180; // Kemiringan grid -16 derajat
+
+  const mouse = { x: null, y: null, smoothX: 0, smoothY: 0 };
+  const pulses = [];
 
   window.addEventListener("mousemove", (e) => {
     mouse.x = e.clientX;
@@ -53,75 +59,139 @@ window.addEventListener("load", () => {
   function resize() {
     w = canvas.width = window.innerWidth;
     h = canvas.height = window.innerHeight;
-    // Jumlah partikel otomatis menyesuaikan layar (ringan di HP)
-    const count = w < 768 ? 38 : 75;
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45,
-      r: Math.random() * 1.8 + 0.8
-    }));
+    diag = Math.hypot(w, h);
+    if (mouse.smoothX === 0) {
+      mouse.smoothX = w / 2;
+      mouse.smoothY = h / 2;
+    }
   }
   resize();
   window.addEventListener("resize", resize);
 
+  // Garis cahaya halus yang sesekali meluncur di sepanjang garis grid
+  function spawnPulse() {
+    if (pulses.length > 6) return;
+    const cols = Math.floor(diag / gridSize);
+    pulses.push({
+      horizontal: Math.random() > 0.5,
+      lineIndex: Math.floor((Math.random() - 0.5) * cols * 1.4),
+      pos: -diag * 0.6,
+      speed: Math.random() * 1.8 + 1.2,
+      len: Math.random() * 110 + 70,
+      alpha: Math.random() * 0.35 + 0.2
+    });
+  }
+  setInterval(spawnPulse, 1400);
+
   function draw() {
-    ctx.clearRect(0, 0, w, h);
+    time += 0.008;
+    offset = (offset + 0.22) % gridSize; // Kecepatan gerak grid yang halus
 
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
+    // 1. Warna dasar gelap
+    ctx.fillStyle = "#060b0d";
+    ctx.fillRect(0, 0, w, h);
 
-      // Pantulkan halus di tepi layar
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
+    // 2. Pendaran cahaya emerald/teal lembut (kanan-tengah & kiri-bawah) yang bernapas halus
+    const pulseA = Math.sin(time) * 35;
+    const pulseB = Math.cos(time * 0.8) * 35;
 
-      // Gambar titik node
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(96, 165, 250, 0.55)";
-      ctx.fill();
+    const glowRight = ctx.createRadialGradient(
+      w * 0.92 + pulseA, h * 0.38 + pulseB, 20,
+      w * 0.92 + pulseA, h * 0.38 + pulseB, Math.max(w, h) * 0.62
+    );
+    glowRight.addColorStop(0, "rgba(20, 118, 112, 0.38)");
+    glowRight.addColorStop(0.5, "rgba(13, 74, 72, 0.16)");
+    glowRight.addColorStop(1, "rgba(6, 11, 13, 0)");
+    ctx.fillStyle = glowRight;
+    ctx.fillRect(0, 0, w, h);
 
-      // Hubungkan antar titik yang berdekatan
-      for (let j = i + 1; j < particles.length; j++) {
-        const p2 = particles[j];
-        const dx = p.x - p2.x;
-        const dy = p.y - p2.y;
-        const dist = Math.hypot(dx, dy);
+    const glowLeft = ctx.createRadialGradient(
+      w * 0.08 - pulseB, h * 0.88 - pulseA, 20,
+      w * 0.08 - pulseB, h * 0.88 - pulseA, Math.max(w, h) * 0.58
+    );
+    glowLeft.addColorStop(0, "rgba(16, 112, 106, 0.42)");
+    glowLeft.addColorStop(0.5, "rgba(11, 68, 66, 0.16)");
+    glowLeft.addColorStop(1, "rgba(6, 11, 13, 0)");
+    ctx.fillStyle = glowLeft;
+    ctx.fillRect(0, 0, w, h);
 
-        if (dist < 130) {
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - dist / 130) * 0.22})`;
-          ctx.lineWidth = 1;
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.stroke();
-        }
-      }
+    // 3. Spotlight halus mengikuti kursor (Desktop)
+    if (mouse.x !== null && mouse.y !== null) {
+      mouse.smoothX += (mouse.x - mouse.smoothX) * 0.08;
+      mouse.smoothY += (mouse.y - mouse.smoothY) * 0.08;
 
-      // Hubungkan titik dengan kursor mouse
-      if (mouse.x !== null && mouse.y !== null) {
-        const dx = p.x - mouse.x;
-        const dy = p.y - mouse.y;
-        const dist = Math.hypot(dx, dy);
-
-        if (dist < mouse.radius) {
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(147, 197, 253, ${(1 - dist / mouse.radius) * 0.45})`;
-          ctx.lineWidth = 1.2;
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.stroke();
-        }
-      }
+      const cursorGlow = ctx.createRadialGradient(
+        mouse.smoothX, mouse.smoothY, 0,
+        mouse.smoothX, mouse.smoothY, 260
+      );
+      cursorGlow.addColorStop(0, "rgba(45, 212, 191, 0.14)");
+      cursorGlow.addColorStop(1, "rgba(45, 212, 191, 0)");
+      ctx.fillStyle = cursorGlow;
+      ctx.fillRect(0, 0, w, h);
     }
 
+    // 4. Grid miring yang bergerak mulus
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(angle);
+
+    const half = diag * 0.75;
+    const startX = -Math.ceil(half / gridSize) * gridSize + offset;
+    const startY = -Math.ceil(half / gridSize) * gridSize + offset * 0.5;
+
+    ctx.beginPath();
+    ctx.strokeStyle = "rgba(153, 215, 210, 0.085)";
+    ctx.lineWidth = 1;
+
+    for (let x = startX; x <= half; x += gridSize) {
+      ctx.moveTo(x, -half);
+      ctx.lineTo(x, half);
+    }
+    for (let y = startY; y <= half; y += gridSize) {
+      ctx.moveTo(-half, y);
+      ctx.lineTo(half, y);
+    }
+    ctx.stroke();
+
+    // 5. Efek cahaya meluncur tipis di sepanjang garis grid
+    for (let i = pulses.length - 1; i >= 0; i--) {
+      const p = pulses[i];
+      p.pos += p.speed;
+
+      if (p.horizontal) {
+        const y = p.lineIndex * gridSize + offset * 0.5;
+        const grad = ctx.createLinearGradient(p.pos - p.len, y, p.pos, y);
+        grad.addColorStop(0, "rgba(94, 234, 212, 0)");
+        grad.addColorStop(1, `rgba(94, 234, 212, ${p.alpha})`);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(p.pos - p.len, y);
+        ctx.lineTo(p.pos, y);
+        ctx.stroke();
+      } else {
+        const x = p.lineIndex * gridSize + offset;
+        const grad = ctx.createLinearGradient(x, p.pos - p.len, x, p.pos);
+        grad.addColorStop(0, "rgba(94, 234, 212, 0)");
+        grad.addColorStop(1, `rgba(94, 234, 212, ${p.alpha})`);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(x, p.pos - p.len);
+        ctx.lineTo(x, p.pos);
+        ctx.stroke();
+      }
+
+      if (p.pos - p.len > half) pulses.splice(i, 1);
+    }
+
+    ctx.restore();
     requestAnimationFrame(draw);
   }
   draw();
 })();
+
+
 // ==========================================
 // 4. AOS, SCROLL PROGRESS & ACTIVE NAVBAR
 // ==========================================
