@@ -959,3 +959,23 @@ img { max-width: 100%; display: block; }
 @media (max-width: 600px) {
   .skills-grid { grid-template-columns: 1fr; gap: 18px; }
 }
+
+/* Ikon Badge Bergaya Adobe & Canva */
+.skill-badge-txt {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.tech-icon-wrap {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+}
+.tech-icon-wrap i { margin: 0; font-size: 1.5rem; color: inherit; }
