@@ -1343,7 +1343,7 @@ body {
 }
 
 /* ==========================================
-   ANIMATED WHITE OUTLINE (MOVING BORDER BEAM)
+   ANIMATED WHITE OUTLINE (ALL GLASS CARDS)
    ========================================== */
 @property --border-angle {
   syntax: "<angle>";
@@ -1357,12 +1357,12 @@ body {
   }
 }
 
-.project-card {
+:is(.project-card, .panel-card, .stat-box, .spotify-card, .tech-item) {
   position: relative;
   border-color: rgba(255, 255, 255, 0.1);
 }
 
-.project-card::before {
+:is(.project-card, .panel-card, .stat-box, .spotify-card, .tech-item)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1387,19 +1387,19 @@ body {
   mask-composite: exclude;
   pointer-events: none;
   z-index: 3;
-  animation: borderBeamSpin 5s linear infinite;
+  animation: borderBeamSpin 5.5s linear infinite;
 }
 
-/* Gerakan tiap kartu dibuat tidak serentak agar lebih natural */
-.project-card:nth-child(2n)::before {
-  animation-delay: -1.7s;
+/* Gerakan antar kartu dibuat tidak serentak agar natural */
+:is(.project-card, .panel-card, .stat-box, .tech-item):nth-child(2n)::before {
+  animation-delay: -1.8s;
 }
-.project-card:nth-child(3n)::before {
-  animation-delay: -3.4s;
+:is(.project-card, .panel-card, .stat-box, .tech-item):nth-child(3n)::before {
+  animation-delay: -3.6s;
 }
 
-/* Saat kursor diarahkan ke kartu, garis putih jadi lebih terang & cepat */
-.project-card:hover::before {
+/* Saat kursor diarahkan ke kotak, cahaya putih makin terang & cepat */
+:is(.project-card, .panel-card, .stat-box, .spotify-card, .tech-item):hover::before {
   animation-duration: 2.6s;
   background: conic-gradient(
     from var(--border-angle),
