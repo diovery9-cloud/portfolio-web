@@ -31,19 +31,17 @@
       line-height: 1.6;
     }
 
-    .container { width: 92%; max-width: 1100px; margin: 0 auto; padding: 28px 0 60px; }
+    .container { width: 92%; max-width: 1120px; margin: 0 auto; padding: 28px 0 60px; }
     .hidden { display: none !important; }
 
-    /* Glass Card */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       backdrop-filter: blur(16px);
       border-radius: 16px;
-      padding: 26px;
+      padding: 24px;
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 11px 18px; border-radius: 10px;
@@ -60,32 +58,43 @@
     .btn-danger:hover { background: var(--danger); color: #fff; }
     .full { width: 100%; }
 
-    /* Login View */
-    .login-wrap {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-    }
+    /* Login */
+    .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
     .login-card { width: 100%; max-width: 400px; }
-    .brand { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
+    .brand { font-size: 1.5rem; font-weight: 800; margin-bottom: 4px; }
     .brand span { color: var(--blue); }
     .sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 24px; }
 
-    /* Topbar */
+    /* Topbar & Admin Tabs */
     .topbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-      margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--border);
+      margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border);
     }
     .topbar-actions { display: flex; align-items: center; gap: 10px; }
 
-    /* Grid Layout */
-    .admin-grid {
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 24px;
-      align-items: start;
+    .admin-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 8px; border-radius: 14px; margin-bottom: 24px;
     }
+    .admin-tab-btn {
+      flex: 1; min-width: 130px;
+      padding: 10px 14px; border-radius: 10px;
+      border: none; background: transparent;
+      color: var(--muted); font-family: inherit;
+      font-size: 0.86rem; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: 0.2s;
+    }
+    .admin-tab-btn:hover { color: #fff; }
+    .admin-tab-btn.active {
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .admin-pane { display: none; }
+    .admin-pane.active { display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start; }
 
     /* Form Elements */
     .form-stack { display: flex; flex-direction: column; gap: 14px; }
@@ -96,39 +105,33 @@
       color: #fff; font-family: inherit; font-size: 0.88rem; outline: none;
     }
     .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field input[type="color"] { height: 42px; padding: 4px; cursor: pointer; }
+    .hint { font-size: 0.74rem; color: var(--muted); margin-top: 4px; display: block; }
 
     .upload-box {
       position: relative; border: 1px dashed rgba(255,255,255,0.25);
-      border-radius: 10px; padding: 16px; text-align: center;
+      border-radius: 10px; padding: 14px; text-align: center;
       cursor: pointer; background: rgba(255,255,255,0.02);
     }
     .upload-box input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-    .upload-preview {
-      width: 100%; max-height: 160px; object-fit: cover;
-      border-radius: 8px; margin-top: 10px; display: none;
-    }
+    .upload-preview { width: 100%; max-height: 150px; object-fit: cover; border-radius: 8px; margin-top: 10px; display: none; }
 
-    /* Project List */
-    .list-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 18px;
-    }
+    /* Lists */
+    .list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
     .count-pill {
       font-size: 0.78rem; font-weight: 700; padding: 4px 12px;
       border-radius: 999px; background: rgba(59,130,246,0.18); color: #93c5fd;
     }
-    .project-list { display: flex; flex-direction: column; gap: 14px; }
-    .project-row {
-      display: grid; grid-template-columns: 100px 1fr auto; gap: 14px; align-items: center;
+    .item-list { display: flex; flex-direction: column; gap: 12px; }
+    .item-row {
+      display: grid; grid-template-columns: 96px 1fr auto; gap: 14px; align-items: center;
       padding: 12px; border-radius: 12px;
       background: rgba(255,255,255,0.03); border: 1px solid var(--border);
     }
-    .project-row img {
-      width: 100px; height: 72px; object-fit: cover;
-      border-radius: 8px; border: 1px solid var(--border);
-    }
-    .project-info h4 { font-size: 0.96rem; margin-bottom: 4px; }
-    .project-info p {
+    .item-row img { width: 96px; height: 68px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .item-info h4 { font-size: 0.95rem; margin-bottom: 3px; }
+    .item-info p {
       font-size: 0.8rem; color: var(--muted);
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
@@ -138,21 +141,41 @@
       background: rgba(59,130,246,0.18); color: #93c5fd; margin-bottom: 4px;
     }
 
-    @media (max-width: 860px) {
-      .admin-grid { grid-template-columns: 1fr; }
-      .project-row { grid-template-columns: 76px 1fr; }
-      .project-row img { width: 76px; height: 60px; }
-      .project-row .btn-danger { grid-column: 1 / -1; width: 100%; }
+    /* Tech Stack Row */
+    .tech-row {
+      display: grid; grid-template-columns: 48px 1fr auto; gap: 14px; align-items: center;
+      padding: 12px 14px; border-radius: 12px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    }
+    .tech-badge-box {
+      width: 46px; height: 46px; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.12);
+      display: grid; place-items: center;
+      font-size: 1.2rem; font-weight: 800;
+    }
+    .mini-bar {
+      width: 100%; max-width: 240px; height: 6px;
+      background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; margin-top: 6px;
+    }
+    .mini-bar span { display: block; height: 100%; background: linear-gradient(90deg, #3b82f6, #818cf8); }
+
+    @media (max-width: 880px) {
+      .admin-pane.active { grid-template-columns: 1fr; }
+      .admin-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+      .admin-tab-btn { min-width: 0; font-size: 0.8rem; }
+      .item-row { grid-template-columns: 76px 1fr; }
+      .item-row img { width: 76px; height: 58px; }
+      .item-row .btn-danger { grid-column: 1 / -1; width: 100%; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. HALAMAN LOGIN -->
+  <!-- 1. LOGIN -->
   <section id="loginView" class="login-wrap">
     <div class="card login-card">
       <div class="brand">diovery<span>.</span> <small style="font-size:0.85rem;color:#94a3b8;font-weight:600;">CMS</small></div>
-      <p class="sub">Login menggunakan akun Admin Supabase untuk mengelola proyek portofolio.</p>
+      <p class="sub">Login menggunakan akun Admin Supabase untuk mengelola seluruh konten portofolio.</p>
 
       <form id="loginForm" class="form-stack">
         <div class="field">
@@ -173,7 +196,7 @@
     </div>
   </section>
 
-  <!-- 2. DASHBOARD ADMIN -->
+  <!-- 2. DASHBOARD -->
   <main id="dashboardView" class="container hidden">
     <header class="topbar">
       <div>
@@ -190,17 +213,23 @@
       </div>
     </header>
 
-    <div class="admin-grid">
-      <!-- Form Tambah Proyek -->
-      <section class="card">
-        <h3 style="margin-bottom:16px;"><i class="fa-solid fa-circle-plus" style="color:var(--blue);"></i> Tambah Proyek Baru</h3>
+    <!-- 4 Tab Navigasi CMS -->
+    <nav class="admin-tabs">
+      <button class="admin-tab-btn active" data-pane="pane-projects"><i class="fa-solid fa-code"></i> Projects</button>
+      <button class="admin-tab-btn" data-pane="pane-certificates"><i class="fa-solid fa-award"></i> Certificates</button>
+      <button class="admin-tab-btn" data-pane="pane-achievements"><i class="fa-solid fa-trophy"></i> Achievements</button>
+      <button class="admin-tab-btn" data-pane="pane-techstack"><i class="fa-solid fa-layer-group"></i> Tech Stack</button>
+    </nav>
 
+    <!-- ==================== PANE 1: PROJECTS ==================== -->
+    <div id="pane-projects" class="admin-pane active">
+      <section class="card">
+        <h3 style="margin-bottom:16px;"><i class="fa-solid fa-circle-plus" style="color:var(--blue);"></i> Tambah Proyek</h3>
         <form id="projectForm" class="form-stack">
           <div class="field">
             <label for="pTitle">Judul Proyek *</label>
             <input type="text" id="pTitle" placeholder="Contoh: Poster Event Tahunan" required />
           </div>
-
           <div class="field">
             <label for="pCategory">Kategori *</label>
             <select id="pCategory" required>
@@ -209,53 +238,172 @@
               <option value="Multimedia">Multimedia</option>
             </select>
           </div>
-
           <div class="field">
-            <label for="pTags">Tags (pisahkan dengan koma)</label>
-            <input type="text" id="pTags" placeholder="Photoshop, Illustrator, Branding" />
+            <label for="pTags">Tags (pisahkan koma)</label>
+            <input type="text" id="pTags" placeholder="Photoshop, Branding, UI/UX" />
           </div>
-
           <div class="field">
             <label for="pDesc">Deskripsi Singkat *</label>
-            <textarea id="pDesc" rows="3" placeholder="Jelaskan singkat konsep atau hasil karya ini..." required></textarea>
+            <textarea id="pDesc" rows="3" placeholder="Jelaskan singkat karya ini..." required></textarea>
           </div>
-
           <div class="field">
             <label for="pImage">Gambar Thumbnail (Maks 5 MB) *</label>
             <div class="upload-box">
               <input type="file" id="pImage" accept="image/*" required />
-              <div id="uploadLabel" style="font-size:0.84rem;color:var(--muted);">
-                <i class="fa-regular fa-image"></i> Klik / pilih gambar proyek
-              </div>
-              <img id="uploadPreview" class="upload-preview" alt="Preview" />
+              <div id="pUploadLabel" style="font-size:0.84rem;color:var(--muted);"><i class="fa-regular fa-image"></i> Pilih gambar proyek</div>
+              <img id="pUploadPreview" class="upload-preview" alt="Preview" />
             </div>
           </div>
-
           <div class="field">
-            <label for="pDemo">Link Live Demo / Behance / Drive (Opsional)</label>
+            <label for="pDemo">Link Demo / Drive (Opsional)</label>
             <input type="url" id="pDemo" placeholder="https://..." />
           </div>
-
           <div class="field">
-            <label for="pRepo">Link GitHub / Sumber (Opsional)</label>
+            <label for="pRepo">Link GitHub (Opsional)</label>
             <input type="url" id="pRepo" placeholder="https://github.com/..." />
           </div>
-
-          <button type="submit" class="btn btn-blue full" id="publishBtn">
+          <button type="submit" class="btn btn-blue full" id="pSubmitBtn">
             <i class="fa-solid fa-cloud-arrow-up"></i> Publish Proyek
           </button>
         </form>
       </section>
 
-      <!-- Daftar Proyek -->
       <section class="card">
         <div class="list-header">
-          <h3><i class="fa-solid fa-layer-group" style="color:var(--blue);"></i> Daftar Proyek Live</h3>
-          <span class="count-pill" id="totalProjects">0 Proyek</span>
+          <h3><i class="fa-solid fa-code" style="color:var(--blue);"></i> Daftar Proyek Live</h3>
+          <span class="count-pill" id="countProjects">0 Item</span>
         </div>
-        <div id="adminProjectsList" class="project-list">
-          <p style="color:var(--muted);font-size:0.88rem;">Memuat data...</p>
+        <div id="listProjects" class="item-list"></div>
+      </section>
+    </div>
+
+    <!-- ==================== PANE 2: CERTIFICATES ==================== -->
+    <div id="pane-certificates" class="admin-pane">
+      <section class="card">
+        <h3 style="margin-bottom:16px;"><i class="fa-solid fa-circle-plus" style="color:var(--blue);"></i> Tambah Sertifikat</h3>
+        <form id="certForm" class="form-stack">
+          <div class="field">
+            <label for="cTitle">Nama Sertifikat *</label>
+            <input type="text" id="cTitle" placeholder="Contoh: Adobe Certified Professional" required />
+          </div>
+          <div class="field">
+            <label for="cTags">Penerbit / Tahun (pisahkan koma)</label>
+            <input type="text" id="cTags" placeholder="Dicoding, 2026" />
+          </div>
+          <div class="field">
+            <label for="cDesc">Deskripsi Singkat *</label>
+            <textarea id="cDesc" rows="3" placeholder="Materi atau kompetensi yang divalidasi..." required></textarea>
+          </div>
+          <div class="field">
+            <label for="cImage">Gambar Sertifikat (Maks 5 MB) *</label>
+            <div class="upload-box">
+              <input type="file" id="cImage" accept="image/*" required />
+              <div id="cUploadLabel" style="font-size:0.84rem;color:var(--muted);"><i class="fa-regular fa-image"></i> Pilih gambar sertifikat</div>
+              <img id="cUploadPreview" class="upload-preview" alt="Preview" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-blue full" id="cSubmitBtn">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Publish Sertifikat
+          </button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="list-header">
+          <h3><i class="fa-solid fa-award" style="color:var(--blue);"></i> Daftar Sertifikat Live</h3>
+          <span class="count-pill" id="countCertificates">0 Item</span>
         </div>
+        <div id="listCertificates" class="item-list"></div>
+      </section>
+    </div>
+
+    <!-- ==================== PANE 3: ACHIEVEMENTS ==================== -->
+    <div id="pane-achievements" class="admin-pane">
+      <section class="card">
+        <h3 style="margin-bottom:16px;"><i class="fa-solid fa-circle-plus" style="color:var(--blue);"></i> Tambah Achievement</h3>
+        <form id="achForm" class="form-stack">
+          <div class="field">
+            <label for="aTitle">Judul Pencapaian / Award *</label>
+            <input type="text" id="aTitle" placeholder="Contoh: Best Multimedia Team 2025" required />
+          </div>
+          <div class="field">
+            <label for="aTags">Kategori / Tahun (pisahkan koma)</label>
+            <input type="text" id="aTags" placeholder="Award, Leadership, 2025" />
+          </div>
+          <div class="field">
+            <label for="aDesc">Deskripsi Singkat *</label>
+            <textarea id="aDesc" rows="3" placeholder="Ceritakan singkat pencapaian ini..." required></textarea>
+          </div>
+          <div class="field">
+            <label for="aImage">Foto Dokumentasi / Piala (Maks 5 MB) *</label>
+            <div class="upload-box">
+              <input type="file" id="aImage" accept="image/*" required />
+              <div id="aUploadLabel" style="font-size:0.84rem;color:var(--muted);"><i class="fa-regular fa-image"></i> Pilih gambar dokumentasi</div>
+              <img id="aUploadPreview" class="upload-preview" alt="Preview" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-blue full" id="aSubmitBtn">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Publish Achievement
+          </button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="list-header">
+          <h3><i class="fa-solid fa-trophy" style="color:var(--blue);"></i> Daftar Achievements Live</h3>
+          <span class="count-pill" id="countAchievements">0 Item</span>
+        </div>
+        <div id="listAchievements" class="item-list"></div>
+      </section>
+    </div>
+
+    <!-- ==================== PANE 4: TECH STACK / SKILLS ==================== -->
+    <div id="pane-techstack" class="admin-pane">
+      <section class="card">
+        <h3 style="margin-bottom:16px;"><i class="fa-solid fa-circle-plus" style="color:var(--blue);"></i> Tambah Skill / Tech Stack</h3>
+        <form id="techForm" class="form-stack">
+          <div class="field">
+            <label for="tName">Nama Skill / Software *</label>
+            <input type="text" id="tName" placeholder="Contoh: Figma / After Effects" required />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="tBadge">Badge Singkat (Opsional)</label>
+              <input type="text" id="tBadge" maxlength="3" placeholder="Contoh: Ae / Fg" />
+              <span class="hint">Kosongkan jika pakai ikon FA.</span>
+            </div>
+            <div class="field">
+              <label for="tLevel">Persentase (%) *</label>
+              <input type="number" id="tLevel" min="10" max="100" value="85" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="tIcon">Class Ikon Font Awesome</label>
+            <input type="text" id="tIcon" value="fa-solid fa-code" placeholder="fa-brands fa-figma" />
+            <span class="hint">Contoh: fa-brands fa-figma, fa-solid fa-film, fa-brands fa-react</span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="tColor">Warna Ikon / Teks</label>
+              <input type="color" id="tColor" value="#38bdf8" />
+            </div>
+            <div class="field">
+              <label for="tBg">Warna Background Kotak</label>
+              <input type="color" id="tBg" value="#0f172a" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-blue full" id="tSubmitBtn">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Simpan Tech Stack
+          </button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="list-header">
+          <h3><i class="fa-solid fa-layer-group" style="color:var(--blue);"></i> Daftar Tech Stack Live</h3>
+          <span class="count-pill" id="countTech">0 Item</span>
+        </div>
+        <div id="listTech" class="item-list"></div>
       </section>
     </div>
   </main>
@@ -270,67 +418,6 @@
     const loginView = document.getElementById("loginView");
     const dashboardView = document.getElementById("dashboardView");
     const adminEmailLabel = document.getElementById("adminEmailLabel");
-    const pImageInput = document.getElementById("pImage");
-    const uploadLabel = document.getElementById("uploadLabel");
-    const uploadPreview = document.getElementById("uploadPreview");
-
-    // Cek sesi login saat halaman dibuka
-    async function checkSession() {
-      const { data: { session } } = await sb.auth.getSession();
-      if (session) {
-        loginView.classList.add("hidden");
-        dashboardView.classList.remove("hidden");
-        adminEmailLabel.textContent = `Login sebagai: ${session.user.email}`;
-        fetchProjects();
-      } else {
-        loginView.classList.remove("hidden");
-        dashboardView.classList.add("hidden");
-      }
-    }
-
-    // Login Handler
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("loginBtn");
-      btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Memverifikasi...`;
-
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      btn.disabled = false;
-      btn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i> Masuk Dashboard`;
-
-      if (error) {
-        return Swal.fire({ icon: "error", title: "Login Gagal", text: error.message, background: "#0b1120", color: "#fff" });
-      }
-      checkSession();
-    });
-
-    // Logout Handler
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      await sb.auth.signOut();
-      checkSession();
-    });
-
-    // Preview Gambar sebelum Upload
-    pImageInput.addEventListener("change", () => {
-      const file = pImageInput.files[0];
-      if (!file) {
-        uploadPreview.style.display = "none";
-        uploadLabel.innerHTML = `<i class="fa-regular fa-image"></i> Klik / pilih gambar proyek`;
-        return;
-      }
-      if (file.size > 5 * 1024 * 1024) {
-        Swal.fire({ icon: "warning", title: "File Terlalu Besar", text: "Maksimal ukuran gambar 5 MB.", background: "#0b1120", color: "#fff" });
-        pImageInput.value = "";
-        return;
-      }
-      uploadLabel.textContent = file.name;
-      uploadPreview.src = URL.createObjectURL(file);
-      uploadPreview.style.display = "block";
-    });
 
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, (m) => ({
@@ -338,120 +425,272 @@
       }[m]));
     }
 
-    // Ambil & Tampilkan Daftar Proyek
-    async function fetchProjects() {
-      const listEl = document.getElementById("adminProjectsList");
-      const { data, error } = await sb.from("projects").select("*").order("created_at", { ascending: false });
+    // Tab switching
+    document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".admin-tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".admin-pane").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.pane).classList.add("active");
+      });
+    });
 
-      if (error) {
-        listEl.innerHTML = `<p style="color:#fca5a5;">Gagal memuat data: ${escapeHtml(error.message)}</p>`;
-        return;
-      }
+    // Helper Preview Gambar
+    function bindImagePreview(inputId, labelId, previewId, defaultText) {
+      const inp = document.getElementById(inputId);
+      const lbl = document.getElementById(labelId);
+      const prv = document.getElementById(previewId);
+      inp.addEventListener("change", () => {
+        const f = inp.files[0];
+        if (!f) {
+          prv.style.display = "none";
+          lbl.innerHTML = `<i class="fa-regular fa-image"></i> ${defaultText}`;
+          return;
+        }
+        if (f.size > 5 * 1024 * 1024) {
+          Swal.fire({ icon: "warning", title: "File Terlalu Besar", text: "Maksimal 5 MB.", background: "#0b1120", color: "#fff" });
+          inp.value = "";
+          return;
+        }
+        lbl.textContent = f.name;
+        prv.src = URL.createObjectURL(f);
+        prv.style.display = "block";
+      });
+    }
+    bindImagePreview("pImage", "pUploadLabel", "pUploadPreview", "Pilih gambar proyek");
+    bindImagePreview("cImage", "cUploadLabel", "cUploadPreview", "Pilih gambar sertifikat");
+    bindImagePreview("aImage", "aUploadLabel", "aUploadPreview", "Pilih gambar dokumentasi");
 
-      document.getElementById("totalProjects").textContent = `${data.length} Proyek`;
-
-      if (!data.length) {
-        listEl.innerHTML = `<p style="color:var(--muted);font-size:0.88rem;">Belum ada proyek di database. Silakan tambah proyek pertamamu di sebelah kiri.</p>`;
-        return;
-      }
-
-      listEl.innerHTML = data.map((p) => `
-        <div class="project-row">
-          <img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.title)}" />
-          <div class="project-info">
-            <span class="cat-badge">${escapeHtml(p.category)}</span>
-            <h4>${escapeHtml(p.title)}</h4>
-            <p>${escapeHtml(p.description)}</p>
-          </div>
-          <button class="btn btn-danger" onclick="deleteProject(${p.id}, '${escapeHtml(p.image_url)}')">
-            <i class="fa-solid fa-trash"></i> Hapus
-          </button>
-        </div>
-      `).join("");
+    // Upload ke Bucket portfolio-projects
+    async function uploadImage(file, folder) {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const filePath = `${folder}/${Date.now()}-${safeName}`;
+      const { error } = await sb.storage.from("portfolio-projects").upload(filePath, file);
+      if (error) throw error;
+      return sb.storage.from("portfolio-projects").getPublicUrl(filePath).data.publicUrl;
     }
 
-    // Tambah Proyek Baru
+    async function removeImageFromStorage(imageUrl) {
+      const marker = "/object/public/portfolio-projects/";
+      if (imageUrl && imageUrl.includes(marker)) {
+        const path = decodeURIComponent(imageUrl.split(marker)[1]);
+        await sb.storage.from("portfolio-projects").remove([path]);
+      }
+    }
+
+    // Auth Check
+    async function checkSession() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        loginView.classList.add("hidden");
+        dashboardView.classList.remove("hidden");
+        adminEmailLabel.textContent = `Login sebagai: ${session.user.email}`;
+        loadAllLists();
+      } else {
+        loginView.classList.remove("hidden");
+        dashboardView.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("loginBtn");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Memverifikasi...`;
+      const { error } = await sb.auth.signInWithPassword({
+        email: document.getElementById("loginEmail").value.trim(),
+        password: document.getElementById("loginPassword").value
+      });
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i> Masuk Dashboard`;
+      if (error) return Swal.fire({ icon: "error", title: "Login Gagal", text: error.message, background: "#0b1120", color: "#fff" });
+      checkSession();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      checkSession();
+    });
+
+    // ==================== FETCH LISTS ====================
+    async function loadAllLists() {
+      fetchCardTable("projects", "listProjects", "countProjects", true);
+      fetchCardTable("certificates", "listCertificates", "countCertificates", false);
+      fetchCardTable("achievements", "listAchievements", "countAchievements", false);
+      fetchTechStack();
+    }
+
+    async function fetchCardTable(table, listId, countId, hasCategory) {
+      const listEl = document.getElementById(listId);
+      const { data, error } = await sb.from(table).select("*").order("created_at", { ascending: false });
+      if (error) return (listEl.innerHTML = `<p style="color:#fca5a5;">Error: ${escapeHtml(error.message)}</p>`);
+
+      document.getElementById(countId).textContent = `${data.length} Item`;
+      if (!data.length) return (listEl.innerHTML = `<p style="color:var(--muted);font-size:0.86rem;">Belum ada data di database.</p>`);
+
+      listEl.innerHTML = data.map((item) => `
+        <div class="item-row">
+          <img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}" />
+          <div class="item-info">
+            ${hasCategory ? `<span class="cat-badge">${escapeHtml(item.category)}</span>` : ""}
+            <h4>${escapeHtml(item.title)}</h4>
+            <p>${escapeHtml(item.description)}</p>
+          </div>
+          <button class="btn btn-danger" onclick="deleteRow('${table}', ${item.id}, '${escapeHtml(item.image_url)}')">
+            <i class="fa-solid fa-trash"></i> Hapus
+          </button>
+        </div>`).join("");
+    }
+
+    async function fetchTechStack() {
+      const listEl = document.getElementById("listTech");
+      const { data, error } = await sb.from("tech_stack").select("*").order("created_at", { ascending: false });
+      if (error) return (listEl.innerHTML = `<p style="color:#fca5a5;">Error: ${escapeHtml(error.message)}</p>`);
+
+      document.getElementById("countTech").textContent = `${data.length} Item`;
+      if (!data.length) return (listEl.innerHTML = `<p style="color:var(--muted);font-size:0.86rem;">Belum ada skill tambahan di database.</p>`);
+
+      listEl.innerHTML = data.map((t) => `
+        <div class="tech-row">
+          <div class="tech-badge-box" style="background:${escapeHtml(t.bg)};color:${escapeHtml(t.color)};border-color:${t.badge ? escapeHtml(t.color) : 'rgba(255,255,255,0.12)'};">
+            ${t.badge ? escapeHtml(t.badge) : `<i class="${escapeHtml(t.icon)}"></i>`}
+          </div>
+          <div class="item-info">
+            <h4>${escapeHtml(t.name)} <small style="color:#93c5fd;font-weight:600;">(${t.level}%)</small></h4>
+            <div class="mini-bar"><span style="width:${t.level}%;"></span></div>
+          </div>
+          <button class="btn btn-danger" onclick="deleteRow('tech_stack', ${t.id}, '')">
+            <i class="fa-solid fa-trash"></i> Hapus
+          </button>
+        </div>`).join("");
+    }
+
+    // ==================== DELETE HANDLER ====================
+    window.deleteRow = async (table, id, imageUrl) => {
+      const res = await Swal.fire({
+        icon: "warning", title: "Hapus data ini?",
+        showCancelButton: true, confirmButtonColor: "#ef4444", cancelButtonColor: "#334155",
+        confirmButtonText: "Ya, Hapus", cancelButtonText: "Batal",
+        background: "#0b1120", color: "#fff"
+      });
+      if (!res.isConfirmed) return;
+
+      const { error } = await sb.from(table).delete().eq("id", id);
+      if (error) return Swal.fire({ icon: "error", title: "Gagal Hapus", text: error.message, background: "#0b1120", color: "#fff" });
+
+      if (imageUrl) await removeImageFromStorage(imageUrl);
+      Swal.fire({ icon: "success", title: "Terhapus", timer: 1100, showConfirmButton: false, background: "#0b1120", color: "#fff" });
+      loadAllLists();
+    };
+
+    // ==================== SUBMIT FORMS ====================
+    // 1. Projects
     document.getElementById("projectForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const btn = document.getElementById("publishBtn");
-      const file = pImageInput.files[0];
-      if (!file) return;
-
-      btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengupload...`;
-
+      const btn = document.getElementById("pSubmitBtn");
+      btn.disabled = true; btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengupload...`;
       try {
-        // 1. Upload gambar ke bucket portfolio-projects
-        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-        const filePath = `uploads/${Date.now()}-${safeName}`;
-        const { error: upErr } = await sb.storage.from("portfolio-projects").upload(filePath, file);
-        if (upErr) throw upErr;
-
-        const { data: urlData } = sb.storage.from("portfolio-projects").getPublicUrl(filePath);
-        const image_url = urlData.publicUrl;
-
-        // 2. Simpan data proyek ke tabel projects
-        const rawTags = document.getElementById("pTags").value;
-        const tags = rawTags.split(",").map((t) => t.trim()).filter(Boolean);
-
-        const payload = {
+        const image_url = await uploadImage(document.getElementById("pImage").files[0], "uploads");
+        const tags = document.getElementById("pTags").value.split(",").map((t) => t.trim()).filter(Boolean);
+        const { error } = await sb.from("projects").insert([{
           title: document.getElementById("pTitle").value.trim(),
           category: document.getElementById("pCategory").value,
           description: document.getElementById("pDesc").value.trim(),
-          image_url,
-          tags,
+          image_url, tags,
           demo_url: document.getElementById("pDemo").value.trim() || "#",
           repo_url: document.getElementById("pRepo").value.trim() || "#"
-        };
-
-        const { error: insErr } = await sb.from("projects").insert([payload]);
-        if (insErr) throw insErr;
-
-        Swal.fire({ icon: "success", title: "Berhasil Dipublish!", text: "Proyek langsung tampil di halaman utama portofolio.", background: "#0b1120", color: "#fff" });
+        }]);
+        if (error) throw error;
         e.target.reset();
-        uploadPreview.style.display = "none";
-        uploadLabel.innerHTML = `<i class="fa-regular fa-image"></i> Klik / pilih gambar proyek`;
-        fetchProjects();
+        document.getElementById("pUploadPreview").style.display = "none";
+        document.getElementById("pUploadLabel").innerHTML = `<i class="fa-regular fa-image"></i> Pilih gambar proyek`;
+        Swal.fire({ icon: "success", title: "Proyek Dipublish!", background: "#0b1120", color: "#fff" });
+        loadAllLists();
       } catch (err) {
-        Swal.fire({ icon: "error", title: "Gagal Publish", text: err.message, background: "#0b1120", color: "#fff" });
+        Swal.fire({ icon: "error", title: "Gagal", text: err.message, background: "#0b1120", color: "#fff" });
       } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Publish Proyek`;
+        btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Publish Proyek`;
       }
     });
 
-    // Hapus Proyek (+ bersihkan gambar dari Storage jika tersimpan di bucket)
-    window.deleteProject = async (id, imageUrl) => {
-      const res = await Swal.fire({
-        icon: "warning",
-        title: "Hapus proyek ini?",
-        text: "Proyek akan langsung hilang dari website portofolio.",
-        showCancelButton: true,
-        confirmButtonColor: "#ef4444",
-        cancelButtonColor: "#334155",
-        confirmButtonText: "Ya, Hapus",
-        cancelButtonText: "Batal",
-        background: "#0b1120",
-        color: "#fff"
-      });
-
-      if (!res.isConfirmed) return;
-
-      const { error } = await sb.from("projects").delete().eq("id", id);
-      if (error) {
-        return Swal.fire({ icon: "error", title: "Gagal Hapus", text: error.message, background: "#0b1120", color: "#fff" });
+    // 2. Certificates
+    document.getElementById("certForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("cSubmitBtn");
+      btn.disabled = true; btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengupload...`;
+      try {
+        const image_url = await uploadImage(document.getElementById("cImage").files[0], "certificates");
+        const tags = document.getElementById("cTags").value.split(",").map((t) => t.trim()).filter(Boolean);
+        const { error } = await sb.from("certificates").insert([{
+          title: document.getElementById("cTitle").value.trim(),
+          description: document.getElementById("cDesc").value.trim(),
+          image_url, tags
+        }]);
+        if (error) throw error;
+        e.target.reset();
+        document.getElementById("cUploadPreview").style.display = "none";
+        document.getElementById("cUploadLabel").innerHTML = `<i class="fa-regular fa-image"></i> Pilih gambar sertifikat`;
+        Swal.fire({ icon: "success", title: "Sertifikat Dipublish!", background: "#0b1120", color: "#fff" });
+        loadAllLists();
+      } catch (err) {
+        Swal.fire({ icon: "error", title: "Gagal", text: err.message, background: "#0b1120", color: "#fff" });
+      } finally {
+        btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Publish Sertifikat`;
       }
+    });
 
-      // Hapus juga file gambarnya di storage agar kuota tetap hemat
-      const marker = "/object/public/portfolio-projects/";
-      if (imageUrl && imageUrl.includes(marker)) {
-        const storagePath = decodeURIComponent(imageUrl.split(marker)[1]);
-        await sb.storage.from("portfolio-projects").remove([storagePath]);
+    // 3. Achievements
+    document.getElementById("achForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("aSubmitBtn");
+      btn.disabled = true; btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengupload...`;
+      try {
+        const image_url = await uploadImage(document.getElementById("aImage").files[0], "achievements");
+        const tags = document.getElementById("aTags").value.split(",").map((t) => t.trim()).filter(Boolean);
+        const { error } = await sb.from("achievements").insert([{
+          title: document.getElementById("aTitle").value.trim(),
+          description: document.getElementById("aDesc").value.trim(),
+          image_url, tags
+        }]);
+        if (error) throw error;
+        e.target.reset();
+        document.getElementById("aUploadPreview").style.display = "none";
+        document.getElementById("aUploadLabel").innerHTML = `<i class="fa-regular fa-image"></i> Pilih gambar dokumentasi`;
+        Swal.fire({ icon: "success", title: "Achievement Dipublish!", background: "#0b1120", color: "#fff" });
+        loadAllLists();
+      } catch (err) {
+        Swal.fire({ icon: "error", title: "Gagal", text: err.message, background: "#0b1120", color: "#fff" });
+      } finally {
+        btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Publish Achievement`;
       }
+    });
 
-      Swal.fire({ icon: "success", title: "Terhapus", timer: 1300, showConfirmButton: false, background: "#0b1120", color: "#fff" });
-      fetchProjects();
-    };
+    // 4. Tech Stack
+    document.getElementById("techForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("tSubmitBtn");
+      btn.disabled = true; btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...`;
+      try {
+        const { error } = await sb.from("tech_stack").insert([{
+          name: document.getElementById("tName").value.trim(),
+          badge: document.getElementById("tBadge").value.trim(),
+          icon: document.getElementById("tIcon").value.trim() || "fa-solid fa-code",
+          color: document.getElementById("tColor").value,
+          bg: document.getElementById("tBg").value,
+          level: parseInt(document.getElementById("tLevel").value, 10) || 85
+        }]);
+        if (error) throw error;
+        e.target.reset();
+        document.getElementById("tIcon").value = "fa-solid fa-code";
+        document.getElementById("tLevel").value = 85;
+        Swal.fire({ icon: "success", title: "Tech Stack Ditambahkan!", background: "#0b1120", color: "#fff" });
+        loadAllLists();
+      } catch (err) {
+        Swal.fire({ icon: "error", title: "Gagal", text: err.message, background: "#0b1120", color: "#fff" });
+      } finally {
+        btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Simpan Tech Stack`;
+      }
+    });
 
     checkSession();
   </script>
