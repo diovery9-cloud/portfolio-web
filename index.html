@@ -242,7 +242,15 @@
         <button class="tab-btn" data-tab="techstack"><i class="fa-solid fa-layer-group"></i> Tech Stack</button>
       </div>
 
-      <div class="tab-pane active" id="tab-projects">
+ <div class="tab-pane active" id="tab-projects">
+        <!-- Filter Kategori Proyek -->
+        <div class="filter-bar" id="projectFilters">
+          <button class="filter-btn active" data-filter="All">Semua</button>
+          <button class="filter-btn" data-filter="Web Dev">Web Dev</button>
+          <button class="filter-btn" data-filter="Graphic Design">Graphic Design</button>
+          <button class="filter-btn" data-filter="Multimedia">Multimedia</button>
+        </div>
+
         <div class="cards-grid" id="projectsGrid"></div>
       </div>
       <div class="tab-pane" id="tab-certificates">
