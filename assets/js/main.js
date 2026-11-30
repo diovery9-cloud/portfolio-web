@@ -282,10 +282,7 @@ async function loadProjects() {
 
       ALL_PROJECTS = [...supabaseProjects, ...defaultProjects];
     }
-
-  document.getElementById("statProjects").textContent = ALL_PROJECTS.length;
-  renderFilteredProjects("All");
-}
+    
 
 function renderFilteredProjects(category) {
   const filtered =
