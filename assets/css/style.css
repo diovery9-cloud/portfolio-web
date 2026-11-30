@@ -1413,12 +1413,12 @@ body {
 }
 
 /* ==========================================
-   FLOATING CORNER LOGO (TOP-LEFT)
+   VINYL DIE-CUT STICKER LOGO (TOP-LEFT)
    ========================================== */
 .corner-logo {
   position: fixed;
-  top: 18px;
-  left: 32px;
+  top: 22px;
+  left: 34px;
   z-index: 95;
   display: inline-flex;
   align-items: center;
@@ -1428,39 +1428,46 @@ body {
 }
 
 .corner-logo img {
-  height: 54px; /* Ubah angka ini jika ingin lebih besar/kecil */
+  height: 88px; /* Ukuran stiker lebih besar (ubah sesuai selera) */
   width: auto;
   object-fit: contain;
-  animation: logoFloatGlow 4s ease-in-out infinite;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+  transform: rotate(-8deg); /* Miring alami seperti stiker ditempel */
+  /* Outline putih tebal mengikuti bentuk PNG + bayangan tempel */
+  filter:
+    drop-shadow(3px 0 0 #ffffff)
+    drop-shadow(-3px 0 0 #ffffff)
+    drop-shadow(0 3px 0 #ffffff)
+    drop-shadow(0 -3px 0 #ffffff)
+    drop-shadow(2px 2px 0 #ffffff)
+    drop-shadow(-2px -2px 0 #ffffff)
+    drop-shadow(2px -2px 0 #ffffff)
+    drop-shadow(-2px 2px 0 #ffffff)
+    drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease;
   will-change: transform, filter;
 }
 
-/* Efek Hover: membesar, sedikit miring, dan pendaran cahaya makin terang */
+/* Efek saat disentuh kursor: sedikit terangkat seperti ujung stiker dikelupas */
 .corner-logo:hover img {
-  animation-play-state: paused;
-  transform: scale(1.14) rotate(-6deg);
+  transform: rotate(-2deg) scale(1.1) translateY(-4px);
   filter:
-    drop-shadow(0 0 14px rgba(236, 72, 153, 0.85))
-    drop-shadow(0 0 28px rgba(255, 255, 255, 0.4));
+    drop-shadow(3.5px 0 0 #ffffff)
+    drop-shadow(-3.5px 0 0 #ffffff)
+    drop-shadow(0 3.5px 0 #ffffff)
+    drop-shadow(0 -3.5px 0 #ffffff)
+    drop-shadow(2.5px 2.5px 0 #ffffff)
+    drop-shadow(-2.5px -2.5px 0 #ffffff)
+    drop-shadow(2.5px -2.5px 0 #ffffff)
+    drop-shadow(-2.5px 2.5px 0 #ffffff)
+    drop-shadow(0 16px 24px rgba(0, 0, 0, 0.78));
 }
 
-@keyframes logoFloatGlow {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-    filter:
-      drop-shadow(0 0 8px rgba(236, 72, 153, 0.45))
-      drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
-  }
-  50% {
-    transform: translateY(-6px) rotate(2deg);
-    filter:
-      drop-shadow(0 0 16px rgba(236, 72, 153, 0.75))
-      drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
-  }
+/* Efek saat diklik: terasa ditekan menempel ke layar */
+.corner-logo:active img {
+  transform: rotate(-6deg) scale(0.96);
 }
 
-/* Penyesuaian di Layar HP agar tidak bertabrakan dengan Floating Navbar */
+/* Penyesuaian di Layar HP */
 @media (max-width: 768px) {
   .corner-logo {
     position: absolute;
@@ -1469,9 +1476,9 @@ body {
     transform: translateX(-50%);
   }
   .corner-logo img {
-    height: 44px;
+    height: 64px;
   }
   .hero {
-    padding-top: 126px; /* Memberi ruang rapi untuk logo di atas judul Hero */
+    padding-top: 145px;
   }
 }
