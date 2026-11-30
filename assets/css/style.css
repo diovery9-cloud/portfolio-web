@@ -1428,7 +1428,7 @@ body {
 }
 
 .corner-logo img {
-  height: 88px; /* Ukuran stiker lebih besar (ubah sesuai selera) */
+  height: 110px; /* Ukuran stiker lebih besar (ubah sesuai selera) */
   width: auto;
   object-fit: contain;
   transform: rotate(-8deg); /* Miring alami seperti stiker ditempel */
