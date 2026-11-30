@@ -1411,3 +1411,67 @@ body {
     rgba(255, 255, 255, 0.14) 360deg
   );
 }
+
+/* ==========================================
+   FLOATING CORNER LOGO (TOP-LEFT)
+   ========================================== */
+.corner-logo {
+  position: fixed;
+  top: 18px;
+  left: 32px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.corner-logo img {
+  height: 54px; /* Ubah angka ini jika ingin lebih besar/kecil */
+  width: auto;
+  object-fit: contain;
+  animation: logoFloatGlow 4s ease-in-out infinite;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+  will-change: transform, filter;
+}
+
+/* Efek Hover: membesar, sedikit miring, dan pendaran cahaya makin terang */
+.corner-logo:hover img {
+  animation-play-state: paused;
+  transform: scale(1.14) rotate(-6deg);
+  filter:
+    drop-shadow(0 0 14px rgba(236, 72, 153, 0.85))
+    drop-shadow(0 0 28px rgba(255, 255, 255, 0.4));
+}
+
+@keyframes logoFloatGlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    filter:
+      drop-shadow(0 0 8px rgba(236, 72, 153, 0.45))
+      drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+    filter:
+      drop-shadow(0 0 16px rgba(236, 72, 153, 0.75))
+      drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+  }
+}
+
+/* Penyesuaian di Layar HP agar tidak bertabrakan dengan Floating Navbar */
+@media (max-width: 768px) {
+  .corner-logo {
+    position: absolute;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .corner-logo img {
+    height: 44px;
+  }
+  .hero {
+    padding-top: 126px; /* Memberi ruang rapi untuk logo di atas judul Hero */
+  }
+}
