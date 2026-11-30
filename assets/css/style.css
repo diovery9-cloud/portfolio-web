@@ -1333,3 +1333,11 @@ img { max-width: 100%; display: block; }
     inset: 0 4px 12px 4px;
   }
 }
+
+/* Penyelarasan Background Animated Diagonal Grid */
+body {
+  background-color: #060b0d;
+}
+.bg-glow {
+  display: none;
+}
