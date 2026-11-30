@@ -174,19 +174,52 @@ function runTyping() {
 runTyping();
 
 // ==========================================
-// 6. LANYARD ID CARD 3D TILT & SPIDER-MAN REVEAL
+// SMOOTH 3D PHYSICS & PVC GLARE ID CARD
 // ==========================================
 const idCard = document.getElementById("idCard");
 if (idCard) {
+  const frontCard = idCard.querySelector(".id-card-front");
+  let targetX = 0, targetY = 0;
+  let currentX = 0, currentY = 0;
+  let glareX = 50, glareY = 20, targetGop = 0.12, currentGop = 0.12;
+
   idCard.addEventListener("mousemove", (e) => {
     const rect = idCard.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    idCard.style.transform = `perspective(750px) rotateY(${x * 28}deg) rotateX(${-y * 28}deg)`;
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+
+    targetY = (px - 0.5) * 26;
+    targetX = -(py - 0.5) * 24;
+    glareX = px * 100;
+    glareY = py * 100;
+    targetGop = 0.45;
   });
+
   idCard.addEventListener("mouseleave", () => {
-    idCard.style.transform = "perspective(750px) rotateY(0deg) rotateX(0deg)";
+    targetX = 0;
+    targetY = 0;
+    glareX = 50;
+    glareY = 20;
+    targetGop = 0.12;
   });
+
+  function animateCard() {
+    // Faktor 0.08 membuat gerakan terasa lembut dan punya bobot
+    currentX += (targetX - currentX) * 0.08;
+    currentY += (targetY - currentY) * 0.08;
+    currentGop += (targetGop - currentGop) * 0.08;
+
+    idCard.style.transform = `perspective(950px) rotateX(${currentX.toFixed(2)}deg) rotateY(${currentY.toFixed(2)}deg)`;
+
+    if (frontCard) {
+      frontCard.style.setProperty("--gx", `${glareX}%`);
+      frontCard.style.setProperty("--gy", `${glareY}%`);
+      frontCard.style.setProperty("--gop", currentGop.toFixed(2));
+    }
+
+    requestAnimationFrame(animateCard);
+  }
+  animateCard();
 }
 
 const spiderBox = document.getElementById("spiderRevealBox");
